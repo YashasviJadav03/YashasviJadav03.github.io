@@ -1,34 +1,111 @@
 const PROFILE = {
   name: "Yashasvi Jadav",
   initials: "YJ",
-  headline: "Software Engineer — Systems, Backend & Applied AI",
-  subheadline:
-    "B.Tech ICT at DA-IICT building fault-tolerant backend systems, high-throughput data pipelines, and production ML/NLP applications.",
-  university: "DA-IICT (Dhirubhai Ambani Institute of Information and Communication Technology)",
-  degree: "B.Tech in Information & Communication Technology (ICT)",
+  kicker: "B.Tech ICT · DA-IICT · Final Year (CPI 8.15)",
+  tagline: "Building reliable systems, applied AI pipelines — and experiences designed with intention.",
+  bio:
+    "Final-year ICT engineer at Dhirubhai Ambani University (DA-IICT). Formerly a Machine Learning Intern at CandidRoot Solutions, I combine algorithmic rigor (900+ solved problems, Top 5.52% on LeetCode) with visual craft forged leading graphic design and public relations for IEEE-IAS and I-Fest.",
+  location: "Gandhinagar, Gujarat",
+  phone: "+91 6352119463",
   email: "yashasviijadav@gmail.com",
   github: "https://github.com/YashasviJadav03",
   linkedin: "https://www.linkedin.com/in/yashasvi-jadav/",
+  resumeUrl: "assets/Yashasvi_Jadav_Resume.pdf",
   avatar: "https://avatars.githubusercontent.com/u/177905266?v=4",
-  competitive: [
+  bento: [
     {
-      platform: "LeetCode",
-      rank: "Knight",
-      rating: "1872",
-      detail: "Max Contest Rating"
+      label: "Experience",
+      value: "ML Intern",
+      meta: "CandidRoot Solutions · 0.844 AUC"
     },
     {
-      platform: "Codeforces",
-      rank: "Specialist",
-      rating: "1415",
-      detail: "Max Contest Rating"
+      label: "Competitive Programming",
+      value: "Top 5.52%",
+      meta: "LeetCode 1872 · CF 1415 · 900+ Solved"
+    },
+    {
+      label: "Academics",
+      value: "8.15 CPI",
+      meta: "B.Tech ICT · DA-IICT (2023–Present)"
+    },
+    {
+      label: "Beyond Code",
+      value: "Design & PR",
+      meta: "IEEE-IAS · I-Fest · Business Club"
     }
   ],
-  highlights: [
-    { value: "9", label: "Curated Flagship Projects" },
-    { value: "1872", label: "LeetCode Max (Knight)" },
-    { value: "1415", label: "Codeforces (Specialist)" },
-    { value: "5", label: "Live Deployed Apps" }
+  experience: [
+    {
+      role: "Machine Learning Intern",
+      company: "CandidRoot Solutions Pvt. Ltd.",
+      location: "Ahmedabad, Gujarat",
+      period: "May 2026 – July 2026",
+      highlights: [
+        {
+          label: "End-to-End Churn Pipeline",
+          text: "Developed a production churn prediction pipeline on `7,043` records comparing Logistic Regression, Random Forest, and XGBoost with `5-fold CV` and `GridSearchCV`, reaching `0.844` test AUC; applied `SMOTE` to lift churner recall from `52.7%` to `78.1%`."
+        },
+        {
+          label: "Actionable Business Delivery",
+          text: "Shipped a FastAPI service and interactive dashboard (live predictions, risk queues, ROI simulation, CSV export) using a cost-sensitive decision threshold and `SHAP` explanations so business teams could act directly on risk insights."
+        }
+      ]
+    }
+  ],
+  leadership: [
+    {
+      role: "Execomm Member",
+      org: "IEEE-IAS Student Branch",
+      period: "Feb. 2024 – Dec. 2025",
+      details:
+        "Led graphic design and visual branding across branch initiatives, coordinated events with cross-functional teams, and served as Core Member, Public Relations for I-Fest — Gujarat's largest technical fest."
+    },
+    {
+      role: "Core Member",
+      org: "Business Club",
+      period: "Mar. 2025 – Jan. 2026",
+      details:
+        "Organized speaker sessions, startup pitch competitions, and financial literacy drives while managing event design, outreach, and sponsor relations."
+    }
+  ],
+  achievements: [
+    {
+      badge: "Top 5.52% Globally",
+      title: "LeetCode Knight (1872)",
+      text: "Codeforces Specialist (Max Rating: `1415`) and `900+` problems solved across LeetCode, Codeforces, and GeeksforGeeks."
+    },
+    {
+      badge: "100% Score",
+      title: "DeepLearning.AI — Andrew Ng",
+      text: "Completed both Supervised Machine Learning and Advanced Learning Algorithms with a `100%` score."
+    }
+  ],
+  education: [
+    {
+      school: "Dhirubhai Ambani University (DA-IICT)",
+      degree: "B.Tech, Information & Communication Technology",
+      location: "Gandhinagar, Gujarat",
+      period: "2023 – Present (Final Year)",
+      score: "CPI: 8.15",
+      notes:
+        "Relevant Coursework: Data Structures & Algorithms, Operating Systems, Computer Networks, Cloud Computing, Machine Learning, Exploratory Data Analysis, DBMS, Distributed Systems, System Design, Probability & Statistics."
+    },
+    {
+      school: "Navkar Public School (GSEB)",
+      degree: "Higher Secondary (Class 12th)",
+      location: "Ahmedabad, Gujarat",
+      period: "2022 – 2023",
+      score: "80.92%",
+      notes: ""
+    },
+    {
+      school: "Army Public School (CBSE)",
+      degree: "Secondary (Class 10th)",
+      location: "Dhrangadhra, Gujarat",
+      period: "2020 – 2021",
+      score: "94.4%",
+      notes: ""
+    }
   ]
 };
 
@@ -37,11 +114,11 @@ const PROJECTS = [
   {
     id: "liveboard",
     title: "LiveBoard",
-    subtitle: "High-Throughput Real-Time Ranked Leaderboard Engine",
+    subtitle: "Real-Time Ranked Leaderboard Engine",
     category: "sde",
     categoryLabel: "SDE & Systems",
     year: "2026",
-    metric: ">430 req/s • 0.00% Error Rate • 86 Passing Tests",
+    metric: ">430 req/s · 0% Errors · 500 Concurrent Users",
     kpis: [
       { value: ">430 req/s", label: "Sustained Throughput" },
       { value: "0.00%", label: "Error Rate (500 CCU)" },
@@ -66,12 +143,12 @@ const PROJECTS = [
         text: "Redis Pub/Sub fans out `rank_change`, `displaced`, and top-10 `leaderboard_update` WebSocket events while PostgreSQL 15 records an async audit ledger."
       },
       {
-        label: "Rate Limiting",
-        text: "Atomic Redis sliding-window pipeline (`INCR` + `EXPIRE`) enforces per-user quotas (default `10 req/min`), returning `429` on bursts."
+        label: "Rate Limiting & Load Testing",
+        text: "Atomic Redis sliding-window pipeline (`INCR` + `EXPIRE`) enforces per-user quotas (`10 req/min`); load-tested via `Locust` under `500` concurrent users."
       },
       {
         label: "Observability & CI/CD",
-        text: "Prometheus 2.51 scrapes `/metrics` every `2s` (`p50/p95/p99` histograms) into Grafana 10.4; GitHub Actions runs Flake8, Pytest, Vite builds, Docker Compose, and Kubernetes manifests."
+        text: "Prometheus 2.51 scrapes `/metrics` every `2s` (`p50/p95/p99` histograms) into Grafana 10.4; GitHub Actions runs Flake8, Pytest (`86` tests), Vite builds, Docker Compose, and Kubernetes manifests."
       }
     ],
     stack: [
@@ -81,9 +158,9 @@ const PROJECTS = [
       "PostgreSQL 15",
       "React 19",
       "WebSockets",
+      "Locust",
       "Prometheus & Grafana",
-      "Docker & Kubernetes",
-      "GitHub Actions"
+      "Docker & Kubernetes"
     ],
     githubUrl: "https://github.com/YashasviJadav03/LiveBoard",
     liveUrl: "https://liveboard-1.onrender.com",
@@ -96,7 +173,7 @@ const PROJECTS = [
     category: "sde",
     categoryLabel: "SDE & Systems",
     year: "2026",
-    metric: "React 18 + FastAPI + Supabase • PDF.js • Groq AI",
+    metric: "React 18 + FastAPI + Supabase · PDF.js · Groq AI",
     kpis: [
       { value: "React 18", label: "Frontend + Vite" },
       { value: "FastAPI", label: "Python AI Service" },
@@ -148,15 +225,15 @@ const PROJECTS = [
     category: "sde",
     categoryLabel: "SDE & Systems",
     year: "2026",
-    metric: "1,024-Row Batched Volcano Engine • Criterion Benchmarks",
+    metric: "2.33× Filter Speedup (117.06 → 50.25 ms) · 1.86× Group-By",
     kpis: [
-      { value: "Rust 2021", label: "Systems Language" },
-      { value: "1,024", label: "Rows / Iterator Batch" },
-      { value: "1K–100K", label: "Benchmarked Rows" },
-      { value: "5 Ops", label: "Volcano Pipeline" }
+      { value: "2.33×", label: "Filter Query Speedup" },
+      { value: "50.25 ms", label: "100K-Row Latency" },
+      { value: "1.86×", label: "Group-By Speedup" },
+      { value: "1,024", label: "Rows / Iterator Batch" }
     ],
     summary:
-      "In-memory columnar SQL engine built in Rust featuring a hand-rolled lexer, recursive-descent AST parser, Volcano iterator pipeline, predicate pushdown, and Criterion benchmarks.",
+      "Columnar SQL engine built from scratch in Rust with a hand-rolled lexer, recursive-descent AST parser, 1,024-row batched Volcano iterator pipeline, and predicate pushdown.",
     problem:
       "Row-by-row naive SQL interpreters suffer excessive heap allocations, repeated cloning, and poor CPU cache locality on analytical queries.",
     architecture: [
@@ -166,18 +243,18 @@ const PROJECTS = [
       },
       {
         label: "Lexer & AST Parser",
-        text: "Zero-dependency character scanner and recursive-descent parser generating `Query` ASTs supporting `WHERE`, `GROUP BY`, `ORDER BY`, and compound comparators (`!=`, `<=`, `>=`)."
+        text: "Zero-dependency character scanner and recursive-descent parser generating `Query` ASTs supporting `SELECT`, `WHERE`, `GROUP BY`, `ORDER BY`, and compound comparators."
       },
       {
         label: "Batched Volcano Pipeline",
-        text: "Pull-based `Operator` trait (`ScanOp`, `FilterOp`, `AggregateOp`, `SortOp`, `ProjectOp`) processes data in `1,024-row` batches via `next_batch()`."
+        text: "Pull-based `Operator` trait (`ScanOp`, `FilterOp`, `AggregateOp`, `SortOp`, `ProjectOp`) processes data in `1,024-row` batches, validated against a naive row-by-row baseline."
       },
       {
-        label: "Pushdown & Benchmarking",
-        text: "Evaluates `WHERE` predicates during table scans before materializing tuples; compared against a naive row-by-row baseline using `criterion` (`v0.5`) across an interactive REPL (`\\load`, `\\engine`)."
+        label: "Predicate Pushdown & Criterion",
+        text: "Evaluates `WHERE` filters during scan to skip intermediate row materialization — reducing `100,000-row` filter latency from `117.06 ms` to `50.25 ms` (`2.33×`) and achieving `1.86×` on `GROUP BY`."
       }
     ],
-    stack: ["Rust (2021)", "Columnar Storage", "Volcano Model", "SQL Parser", "csv", "Criterion"],
+    stack: ["Rust (2021)", "Columnar Storage", "Volcano Model", "SQL Parser", "Criterion"],
     githubUrl: "https://github.com/YashasviJadav03/QuillDB",
     liveUrl: null,
     docsUrl: null
@@ -189,7 +266,7 @@ const PROJECTS = [
     category: "sde",
     categoryLabel: "SDE & Systems",
     year: "2025",
-    metric: "20+ BCNF-Normalized Tables • 26+ Analytical SQL Queries",
+    metric: "20+ BCNF-Normalized Tables · 26+ Analytical SQL Queries",
     kpis: [
       { value: "20+", label: "Normalized Tables" },
       { value: "BCNF", label: "Normalization Level" },
@@ -230,7 +307,7 @@ const PROJECTS = [
     category: "sde",
     categoryLabel: "SDE & Systems",
     year: "2026",
-    metric: "Up to 18.8× Speedup • 92–99% Vector Compaction",
+    metric: "Up to 18.8× Speedup · 92–99% Vector Compaction",
     kpis: [
       { value: "18.8×", label: "Max PPFS Speedup" },
       { value: "28–35%", label: "Fault List Reduction" },
@@ -256,7 +333,7 @@ const PROJECTS = [
       },
       {
         label: "Reverse Compaction",
-        text: "Backward elimination discards `92.6%–99.0%` of redundant test vectors (e.g., `2048 → 20` on 8-Bit Carry Select Adder) while preserving `100%` fault coverage."
+        text: "Backward elimination discards `92.6%–99.0%` of redundant test vectors (`2048 → 20` on 8-Bit Carry Select Adder) while preserving `100%` fault coverage."
       }
     ],
     stack: ["C++17 (-O3)", "GNU Make", "Verilog Parser", "Kahn's Algorithm", "Bitwise Parallelism", "VLSI CAD"],
@@ -271,7 +348,7 @@ const PROJECTS = [
     category: "sde",
     categoryLabel: "SDE & Systems",
     year: "2025",
-    metric: "2–3 dB Soft-Decision Gain • 10,000 Monte Carlo Trials",
+    metric: "2–3 dB Soft-Decision Gain · 10,000 Monte Carlo Trials",
     kpis: [
       { value: "2–3 dB", label: "Soft vs Hard SNR Gain" },
       { value: "10,000", label: "Monte Carlo Trials" },
@@ -314,15 +391,15 @@ const PROJECTS = [
     category: "aiml",
     categoryLabel: "AI / ML & Data",
     year: "2026",
-    metric: "LangGraph StateGraph • ChromaDB RAG • Trace Observability",
+    metric: "100% Routing & Tool Accuracy · 60 ChromaDB Chunks",
     kpis: [
-      { value: "3 Agents", label: "Router, RAG, Action" },
-      { value: "384-dim", label: "MiniLM Embeddings" },
-      { value: "ChromaDB", label: "Persistent Vector Store" },
-      { value: "SQLite", label: "Trace & Latency Logs" }
+      { value: "100%", label: "Routing & Tool Accuracy" },
+      { value: "15 Queries", label: "Evaluation Suite" },
+      { value: "60 Chunks", label: "ChromaDB Knowledge Base" },
+      { value: "384-dim", label: "MiniLM Embeddings" }
     ],
     summary:
-      "Multi-agent query resolution system using LangGraph to route informational queries to ChromaDB RAG and operational requests to schema-guided tool execution with full trace logging.",
+      "Multi-agent query resolution system using LangGraph to route informational queries to ChromaDB RAG and operational requests to schema-guided tool execution with full trace telemetry.",
     problem:
       "Monolithic LLM prompts blur policy retrieval with side-effecting tool calls and provide no execution observability when diagnosing errors.",
     architecture: [
@@ -332,15 +409,15 @@ const PROJECTS = [
       },
       {
         label: "Grounded RAG Pipeline",
-        text: "Retrieval Agent embeds support docs locally with `sentence-transformers` (`all-MiniLM-L6-v2`, `384-dim`) into `ChromaDB` (`PersistentClient`) for cosine similarity search."
+        text: "Retrieval Agent embeds `60` support chunks locally with `sentence-transformers` (`all-MiniLM-L6-v2`, `384-dim`) into `ChromaDB` (`PersistentClient`) for cosine similarity search."
       },
       {
         label: "Schema-Guided Tools",
-        text: "Action Agent invokes typed handlers (`check_order_status`, `log_complaint`, `send_confirmation_email`) via a provider-agnostic LLM interface (Google Gemini or local rule-based fallback)."
+        text: "Action Agent invokes typed handlers (`order_lookup`, `log_complaint`, `send_confirmation_email`) via a provider-agnostic LLM interface (Google Gemini or local fallback)."
       },
       {
-        label: "Observability & Eval",
-        text: "FastAPI + Pydantic v2 gateway logs traces, latency, and token metrics to SQLite for the React 19 `AgentTracePanel`, paired with `run_eval.py` accuracy checks."
+        label: "Telemetry & Evaluation",
+        text: "SQLite logs routes, tool payloads, and latency for the React 19 trace inspector UI; validated on a `15-query` evaluation suite with `100%` routing and tool-call accuracy."
       }
     ],
     stack: [
@@ -365,7 +442,7 @@ const PROJECTS = [
     category: "aiml",
     categoryLabel: "AI / ML & Data",
     year: "2026",
-    metric: "Precision@10: 100% (+25%) • Spearman: 0.93 • R²: 0.84",
+    metric: "Precision@10: 100% (+25%) · Spearman: 0.9306 · R²: 0.8429",
     kpis: [
       { value: "100%", label: "Precision@10 (+25%)" },
       { value: "0.9306", label: "Test Spearman Corr." },
@@ -415,25 +492,25 @@ const PROJECTS = [
     category: "aiml",
     categoryLabel: "AI / ML & Data",
     year: "2026",
-    metric: "Test AUC: 0.845 • SMOTE Recall: 78.1% • $25.8K Net Benefit",
+    metric: "Test AUC: 0.844–0.845 · SMOTE Recall: 78.1% · $25.8K ROI",
     kpis: [
-      { value: "0.845", label: "XGBoost Test AUC" },
+      { value: "0.844", label: "Test AUC (5-Fold CV)" },
       { value: "78.1%", label: "Recall w/ SMOTE" },
       { value: "$25,820", label: "Est. Net ROI Benefit" },
       { value: "7,043", label: "Customer Records" }
     ],
     summary:
-      "Full-stack churn prediction and ROI simulation app comparing Logistic Regression, Random Forest, and XGBoost with SMOTE rebalancing, SHAP explainability, and threshold tuning.",
+      "Production internship ML project comparing Logistic Regression, Random Forest, and XGBoost with SMOTE rebalancing, SHAP explainability, and cost-sensitive ROI simulation.",
     problem:
       "Raw churn probabilities do not explain why an account is at risk or whether retention outreach generates positive net ROI.",
     architecture: [
       {
         label: "Model Benchmarking",
-        text: "Compared Logistic Regression (`AUC: 0.840`), Random Forest (`0.843`), and tuned XGBoost (`Test AUC: 0.845`, `Accuracy: 0.808`, `F1: 0.593`) using `5-fold` stratified CV."
+        text: "Compared Logistic Regression, Random Forest, and tuned XGBoost with `5-fold` stratified CV and `GridSearchCV` across `7,043` accounts (`0.844–0.845` test AUC, `0.808` accuracy)."
       },
       {
         label: "Imbalance & Explainability",
-        text: "`SMOTE` lifted churner recall from `52.7% → 78.1%` (`~48%` more at-risk accounts caught), paired with global `SHAP` summary and per-account waterfall plots."
+        text: "`SMOTE` lifted churner recall from `52.7% → 78.1%` (`~48%` more at-risk accounts identified), paired with global `SHAP` summary and per-account waterfall plots."
       },
       {
         label: "Cost-Sensitive Threshold",
@@ -444,7 +521,7 @@ const PROJECTS = [
         text: "FastAPI REST API (`/api/predict`, `/api/risk-scores`, `/api/simulate-roi`, `/api/export-csv`) connected to an interactive `Chart.js` frontend with ROI sliders."
       }
     ],
-    stack: ["Python", "XGBoost", "SHAP", "SMOTE", "Scikit-Learn", "FastAPI", "Chart.js", "Pandas"],
+    stack: ["Python", "XGBoost", "SHAP", "SMOTE", "GridSearchCV", "FastAPI", "Chart.js", "Pandas"],
     githubUrl: "https://github.com/YashasviJadav03/Customer_Churn_Prediction",
     liveUrl: "https://customer-churn-prediction-xstm.onrender.com/",
     docsUrl: null
@@ -455,7 +532,7 @@ const SKILLS = [
   {
     group: "Languages",
     items: [
-      "C++ (C++17)",
+      "C / C++ (C++17)",
       "Python",
       "Java (Java 21)",
       "Rust",
@@ -466,7 +543,7 @@ const SKILLS = [
     ]
   },
   {
-    group: "Backend & APIs",
+    group: "Backend & Distributed Systems",
     items: [
       "FastAPI",
       "Spring Boot 3",
@@ -477,64 +554,65 @@ const SKILLS = [
       "Pydantic v2",
       "WebSockets",
       "Socket.io",
+      "Redis Pub/Sub",
       "RabbitMQ",
-      "Hibernate 6",
-      "SQLAlchemy",
+      "Rate Limiting",
+      "Async & Multithreading",
+      "Hibernate 6 & SQLAlchemy",
       "JWT & OAuth"
     ]
   },
   {
-    group: "AI, ML & Data Science",
+    group: "AI, ML & GenAI",
     items: [
       "PyTorch",
-      "HuggingFace PEFT (LoRA)",
+      "Hugging Face Transformers",
+      "PEFT (LoRA) Fine-Tuning",
       "DistilBERT",
-      "LangGraph",
-      "ChromaDB",
-      "sentence-transformers",
-      "pgvector",
-      "XGBoost",
+      "LangGraph (Multi-Agent)",
+      "RAG & Tool Calling",
+      "Sentence Embeddings",
+      "Vector Search (ChromaDB, pgvector)",
+      "XGBoost & GridSearchCV",
       "SHAP & SMOTE",
       "Scikit-Learn",
       "TF-IDF & VADER",
       "Bayesian Ranking",
+      "Recommender Systems",
       "Groq / Gemini / OpenAI APIs",
-      "Pandas",
-      "NumPy",
-      "SciPy",
-      "Matplotlib & Seaborn",
-      "OpenCV"
+      "Pandas, NumPy, SciPy",
+      "Matplotlib, Seaborn, OpenCV"
     ]
   },
   {
-    group: "Frontend & Visualization",
+    group: "Frontend & Visual Design",
     items: [
       "React 18 / 19",
       "Vite",
       "Tailwind CSS",
       "Framer Motion",
       "React Router",
-      "Recharts",
-      "Chart.js",
+      "Recharts & Chart.js",
       "PDF.js",
       "Streamlit",
       "HTML5 / CSS3",
-      "Figma"
+      "Figma & Branding"
     ]
   },
   {
     group: "Databases, Cloud & DevOps",
     items: [
       "PostgreSQL",
-      "Redis (Sorted Sets, Pub/Sub)",
-      "MySQL",
-      "SQLite",
+      "Redis (Sorted Sets)",
+      "MySQL & SQLite",
       "Supabase",
       "Flyway",
+      "Query Parsing & Optimization",
       "Docker & Compose",
       "Kubernetes",
       "AWS (EC2, RDS)",
       "Prometheus & Grafana",
+      "Locust (Load Testing)",
       "GitHub Actions CI/CD",
       "Vercel & Render",
       "Linux"
@@ -546,7 +624,7 @@ const SKILLS = [
       "Pytest & Flake8",
       "Criterion (Rust)",
       "JUnit 5 & Mockito",
-      "GNU Make & Git",
+      "Git, GitHub & GNU Make",
       "Postman & Jupyter",
       "BCrypt & DOMPurify",
       "Razorpay",
@@ -555,6 +633,7 @@ const SKILLS = [
       "DBMS & BCNF",
       "Operating Systems",
       "Computer Networks",
+      "Probability & Statistics",
       "OOP & Software Engineering"
     ]
   }

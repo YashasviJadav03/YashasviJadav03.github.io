@@ -1,9 +1,12 @@
 (function () {
   const root = document.documentElement;
-  const heroMetricsEl = document.getElementById("hero-metrics");
+  const bentoGridEl = document.getElementById("bento-grid");
+  const experienceListEl = document.getElementById("experience-list");
   const projectsGridEl = document.getElementById("projects-grid");
+  const leadershipListEl = document.getElementById("leadership-list");
+  const achievementsListEl = document.getElementById("achievements-list");
   const skillsGridEl = document.getElementById("skills-grid");
-  const cpCardsEl = document.getElementById("cp-cards");
+  const educationListEl = document.getElementById("education-list");
   const filterButtons = Array.from(document.querySelectorAll(".filter-btn"));
 
   const modalEl = document.getElementById("project-modal");
@@ -33,6 +36,19 @@
     toastTimeout = setTimeout(() => {
       toastEl.classList.remove("show");
     }, 2400);
+  }
+
+  function escapeHtml(value) {
+    return String(value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function formatInlineCode(raw) {
+    return escapeHtml(raw).replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>');
   }
 
   function initTheme() {
@@ -67,14 +83,41 @@
     });
   }
 
-  function renderHeroMetrics() {
-    heroMetricsEl.innerHTML = PROFILE.highlights
+  function renderBento() {
+    bentoGridEl.innerHTML = PROFILE.bento
       .map(
         (item) => `
-        <div class="metric-box">
-          <div class="metric-val">${escapeHtml(item.value)}</div>
-          <div class="metric-lbl">${escapeHtml(item.label)}</div>
+        <div class="bento-card">
+          <div class="bento-label">${escapeHtml(item.label)}</div>
+          <div class="bento-value">${escapeHtml(item.value)}</div>
+          <div class="bento-meta">${escapeHtml(item.meta)}</div>
         </div>
+      `
+      )
+      .join("");
+  }
+
+  function renderExperience() {
+    experienceListEl.innerHTML = PROFILE.experience
+      .map(
+        (exp) => `
+        <article class="exp-card">
+          <div class="exp-top">
+            <div>
+              <h3 class="exp-role">${escapeHtml(exp.role)}</h3>
+              <p class="exp-company">${escapeHtml(exp.company)} · ${escapeHtml(exp.location)}</p>
+            </div>
+            <span class="exp-period">${escapeHtml(exp.period)}</span>
+          </div>
+          <ul class="exp-list">
+            ${exp.highlights
+              .map(
+                (h) =>
+                  `<li><strong class="arch-label">${escapeHtml(h.label)}:</strong> ${formatInlineCode(h.text)}</li>`
+              )
+              .join("")}
+          </ul>
+        </article>
       `
       )
       .join("");
@@ -99,7 +142,8 @@
         : PROJECTS.filter((p) => p.category === activeFilter);
 
     projectsGridEl.innerHTML = filtered
-      .map((project) => {
+      .map((project, idx) => {
+        const indexNum = String(idx + 1).padStart(2, "0");
         const stackPreview = project.stack.slice(0, 5);
         const remaining = project.stack.length - stackPreview.length;
 
@@ -113,7 +157,7 @@
         >
           <div class="project-top">
             <span class="cat-label">${escapeHtml(project.categoryLabel)}</span>
-            <span class="year-label">${escapeHtml(project.year)}</span>
+            <span class="project-index">${indexNum} / ${escapeHtml(project.year)}</span>
           </div>
 
           <h3 class="project-title">${escapeHtml(project.title)}</h3>
@@ -162,6 +206,37 @@
       .join("");
   }
 
+  function renderBeyond() {
+    leadershipListEl.innerHTML = PROFILE.leadership
+      .map(
+        (item) => `
+        <article class="info-card">
+          <div class="info-card-top">
+            <span class="info-badge">${escapeHtml(item.role)}</span>
+            <span class="info-period">${escapeHtml(item.period)}</span>
+          </div>
+          <h4 class="info-title">${escapeHtml(item.org)}</h4>
+          <p class="info-text">${escapeHtml(item.details)}</p>
+        </article>
+      `
+      )
+      .join("");
+
+    achievementsListEl.innerHTML = PROFILE.achievements
+      .map(
+        (item) => `
+        <article class="info-card">
+          <div class="info-card-top">
+            <span class="info-badge">${escapeHtml(item.badge)}</span>
+          </div>
+          <h4 class="info-title">${escapeHtml(item.title)}</h4>
+          <p class="info-text">${formatInlineCode(item.text)}</p>
+        </article>
+      `
+      )
+      .join("");
+  }
+
   function renderSkills() {
     skillsGridEl.innerHTML = SKILLS.map(
       (group) => `
@@ -180,23 +255,24 @@
     ).join("");
   }
 
-  function renderCompetitive() {
-    cpCardsEl.innerHTML = PROFILE.competitive
+  function renderEducation() {
+    educationListEl.innerHTML = PROFILE.education
       .map(
-        (cp) => `
-      <div class="cp-box">
-        <div class="cp-platform">${escapeHtml(cp.platform)}</div>
-        <div class="cp-rating">${escapeHtml(cp.rating)}</div>
-        <div class="cp-rank">${escapeHtml(cp.rank)}</div>
-        <div class="cp-detail">${escapeHtml(cp.detail)}</div>
-      </div>
-    `
+        (edu) => `
+        <article class="edu-card">
+          <div>
+            <h3 class="edu-school">${escapeHtml(edu.school)}</h3>
+            <p class="edu-degree">${escapeHtml(edu.degree)} · ${escapeHtml(edu.location)}</p>
+          </div>
+          <div class="edu-right">
+            <div class="edu-score">${escapeHtml(edu.score)}</div>
+            <div class="edu-period">${escapeHtml(edu.period)}</div>
+          </div>
+          ${edu.notes ? `<p class="edu-notes">${escapeHtml(edu.notes)}</p>` : ""}
+        </article>
+      `
       )
       .join("");
-  }
-
-  function formatInlineCode(raw) {
-    return escapeHtml(raw).replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>');
   }
 
   function openProjectModal(projectId) {
@@ -317,29 +393,19 @@
 
     document.getElementById("copy-email-hero").addEventListener("click", copyHandler);
     document.getElementById("copy-email-contact").addEventListener("click", copyHandler);
-    document.getElementById("print-portfolio").addEventListener("click", () => {
-      window.print();
-    });
 
     const yearEl = document.getElementById("year-now");
     if (yearEl) yearEl.textContent = String(new Date().getFullYear());
   }
 
-  function escapeHtml(value) {
-    return String(value)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
-  }
-
   initTheme();
   initMobileMenu();
-  renderHeroMetrics();
+  renderBento();
+  renderExperience();
   renderFilterCounts();
   renderProjects();
+  renderBeyond();
   renderSkills();
-  renderCompetitive();
+  renderEducation();
   initEvents();
 })();

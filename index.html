@@ -6,18 +6,18 @@
   <title>Yashasvi Jadav — Software Engineer &amp; Applied AI</title>
   <meta
     name="description"
-    content="Yashasvi Jadav — B.Tech ICT, DA-IICT. Selected engineering work across Distributed Systems, Backend SDE, Applied AI/ML, and Data Science."
+    content="Yashasvi Jadav — B.Tech ICT, DA-IICT (CPI 8.15). ML Intern at CandidRoot Solutions. Systems, Backend, Applied AI/ML, and Design-minded Engineering."
   />
   <meta property="og:title" content="Yashasvi Jadav — Software Engineer &amp; Applied AI" />
   <meta
     property="og:description"
-    content="Curated SDE, Distributed Systems, AI/ML, and Data projects by Yashasvi Jadav (DA-IICT)."
+    content="Systems, Backend, Applied AI/ML, and leadership portfolio of Yashasvi Jadav (DA-IICT)."
   />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="css/styles.css" />
@@ -34,9 +34,11 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#projects">Selected Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Work</a>
+        <a href="#leadership">Leadership</a>
         <a href="#skills">Skills</a>
-        <a href="#background">Background</a>
+        <a href="#education">Education</a>
         <a href="#contact">Contact</a>
       </nav>
 
@@ -57,12 +59,12 @@
           </svg>
         </button>
         <a
-          href="https://github.com/YashasviJadav03"
+          href="assets/Yashasvi_Jadav_Resume.pdf"
           target="_blank"
           rel="noopener noreferrer"
           class="btn btn-sm btn-outline"
         >
-          GitHub ↗
+          Resume ↗
         </a>
         <button
           type="button"
@@ -81,91 +83,105 @@
     </div>
 
     <div class="mobile-drawer" id="mobile-drawer" hidden>
-      <a href="#projects">Selected Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Work</a>
+      <a href="#leadership">Leadership</a>
       <a href="#skills">Skills</a>
-      <a href="#background">Background</a>
+      <a href="#education">Education</a>
       <a href="#contact">Contact</a>
     </div>
   </header>
 
   <main>
-    <!-- Hero -->
+    <!-- Hero — Editorial Asymmetric Portrait -->
     <section class="hero container">
       <div class="hero-content">
-        <div class="status-line">
+        <div class="hero-kicker">
           <span class="status-dot" aria-hidden="true"></span>
-          <span>Open to SDE, Backend, AI/ML &amp; Data Roles</span>
+          <span>B.Tech ICT · DA-IICT · Final Year (CPI 8.15)</span>
         </div>
 
         <h1 class="hero-title">Yashasvi Jadav</h1>
-        <p class="hero-role">
-          Software Engineer — Systems, Backend &amp; Applied AI
+        <p class="hero-tagline">
+          Building reliable systems, applied AI pipelines — and experiences designed with intention.
         </p>
         <p class="hero-bio">
-          B.Tech ICT student at <strong>DA-IICT</strong>. I design multi-tenant backend services,
-          low-latency ranking engines, zero-leakage NLP pipelines, and explainable ML systems
-          backed by strong algorithmic foundations.
+          Final-year engineer at <strong>Dhirubhai Ambani University (DA-IICT)</strong> and former
+          <strong>Machine Learning Intern at CandidRoot Solutions</strong>. I pair algorithmic
+          rigor (<strong>900+ solved</strong>, Top 5.52% on LeetCode) with visual craft forged
+          leading graphic design and PR for <strong>IEEE-IAS</strong> and <strong>I-Fest</strong>.
         </p>
 
         <div class="hero-cta">
-          <a href="#projects" class="btn btn-primary">
-            View Selected Work
-          </a>
-          <button type="button" class="btn btn-secondary" id="copy-email-hero">
-            yashasviijadav@gmail.com
-          </button>
+          <a href="#projects" class="btn btn-primary">Explore Selected Work</a>
           <a
-            href="https://www.linkedin.com/in/yashasvi-jadav/"
+            href="assets/Yashasvi_Jadav_Resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn btn-ghost"
+            class="btn btn-secondary"
           >
-            LinkedIn ↗
+            Download Resume ↗
           </a>
+          <button type="button" class="btn btn-ghost" id="copy-email-hero">
+            yashasviijadav@gmail.com
+          </button>
+        </div>
+
+        <div class="hero-social">
+          <a href="https://github.com/YashasviJadav03" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://www.linkedin.com/in/yashasvi-jadav/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <span aria-hidden="true">·</span>
+          <a href="tel:+916352119463">+91 6352119463</a>
         </div>
       </div>
 
-      <aside class="hero-summary" aria-label="Profile Summary">
-        <div class="summary-header">
+      <figure class="hero-portrait-wrap">
+        <div class="portrait-frame">
           <img
             src="https://avatars.githubusercontent.com/u/177905266?v=4"
-            alt="Yashasvi Jadav"
-            class="avatar"
-            width="56"
-            height="56"
+            alt="Portrait of Yashasvi Jadav"
+            class="hero-portrait"
+            width="300"
+            height="340"
           />
-          <div>
-            <div class="summary-name">Yashasvi Jadav</div>
-            <div class="summary-meta">B.Tech ICT • DA-IICT</div>
-          </div>
         </div>
-
-        <div class="metrics-grid" id="hero-metrics"></div>
-
-        <div class="summary-foot">
-          <span>Full repository archive available on</span>
-          <a href="https://github.com/YashasviJadav03?tab=repositories" target="_blank" rel="noopener noreferrer">
-            GitHub ↗
-          </a>
-        </div>
-      </aside>
+        <figcaption class="portrait-caption">
+          <span>Gandhinagar, Gujarat</span>
+          <span class="caption-badge">Open to 2027 Roles</span>
+        </figcaption>
+      </figure>
     </section>
 
-    <!-- Curated Projects -->
+    <!-- Bento Snapshot Strip -->
+    <section class="bento-strip container" aria-label="Career highlights">
+      <div class="bento-grid" id="bento-grid"></div>
+    </section>
+
+    <!-- 01 / Experience -->
+    <section class="section container" id="experience">
+      <div class="section-header">
+        <span class="section-kicker">01 — Experience</span>
+        <h2 class="section-title">Industry Work</h2>
+      </div>
+      <div id="experience-list"></div>
+    </section>
+
+    <!-- 02 / Curated Projects -->
     <section class="section container" id="projects">
       <div class="section-header row-header">
         <div>
-          <span class="section-kicker">Selected Work</span>
+          <span class="section-kicker">02 — Selected Work</span>
           <h2 class="section-title">Flagship Projects</h2>
           <p class="section-desc">
-            A curated subset of my strongest engineering work across SDE/Systems and AI/ML/Data.
-            Select any project to inspect its architecture and engineering decisions.
+            Nine curated projects spanning SDE/Systems and AI/ML/Data. Open any card for KPIs,
+            problem context, and architecture breakdowns.
           </p>
         </div>
 
         <div class="filter-bar" role="tablist" aria-label="Filter projects by domain">
           <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">
-            All Selected <span class="filter-count" data-count="all">0</span>
+            All <span class="filter-count" data-count="all">0</span>
           </button>
           <button type="button" class="filter-btn" data-filter="sde" role="tab" aria-selected="false">
             SDE &amp; Systems <span class="filter-count" data-count="sde">0</span>
@@ -179,63 +195,81 @@
       <div class="projects-grid" id="projects-grid"></div>
     </section>
 
-    <!-- Skills -->
+    <!-- 03 / Beyond Code: Leadership & Achievements -->
+    <section class="section container" id="leadership">
+      <div class="section-header">
+        <span class="section-kicker">03 — Beyond Code</span>
+        <h2 class="section-title">Leadership, Design &amp; Recognition</h2>
+        <p class="section-desc">
+          Engineering is only half the story — I also lead visual branding, public relations,
+          community events, and sustained competitive programming.
+        </p>
+      </div>
+
+      <div class="beyond-grid">
+        <div class="beyond-col">
+          <h3 class="sub-heading">Positions of Responsibility</h3>
+          <div id="leadership-list" class="stack-list"></div>
+        </div>
+        <div class="beyond-col">
+          <h3 class="sub-heading">Key Achievements</h3>
+          <div id="achievements-list" class="stack-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / Technical Stack -->
     <section class="section container" id="skills">
       <div class="section-header">
-        <span class="section-kicker">Technical Capabilities</span>
-        <h2 class="section-title">Core Stack</h2>
+        <span class="section-kicker">04 — Technical Stack</span>
+        <h2 class="section-title">Everything I Build With</h2>
+        <p class="section-desc">
+          Languages, frameworks, databases, ML/GenAI tooling, and fundamentals drawn from my
+          resume and GitHub repositories.
+        </p>
       </div>
 
       <div class="skills-grid" id="skills-grid"></div>
     </section>
 
-    <!-- Background -->
-    <section class="section container" id="background">
+    <!-- 05 / Education -->
+    <section class="section container" id="education">
       <div class="section-header">
-        <span class="section-kicker">Background</span>
-        <h2 class="section-title">Education &amp; Algorithmic Foundations</h2>
+        <span class="section-kicker">05 — Academic Background</span>
+        <h2 class="section-title">Education</h2>
       </div>
 
-      <div class="background-grid">
-        <article class="panel-card">
-          <div class="panel-label">Education</div>
-          <h3>DA-IICT</h3>
-          <p class="panel-sub">B.Tech in Information &amp; Communication Technology (ICT)</p>
-          <p class="panel-body">
-            Dhirubhai Ambani Institute of Information and Communication Technology.
-            Focus areas include Data Structures &amp; Algorithms, DBMS, Operating Systems,
-            Computer Networks, Cloud Computing, and Machine Learning.
-          </p>
-        </article>
-
-        <article class="panel-card">
-          <div class="panel-label">Competitive Programming</div>
-          <h3>Contest Ratings</h3>
-          <p class="panel-sub">Consistent performance in timed algorithmic problem solving</p>
-          <div class="cp-grid" id="cp-cards"></div>
-        </article>
-      </div>
+      <div class="edu-timeline" id="education-list"></div>
     </section>
 
-    <!-- Contact -->
+    <!-- 06 / Contact -->
     <section class="section container" id="contact">
       <div class="contact-card">
-        <div>
-          <span class="section-kicker">Contact</span>
-          <h2 class="section-title">Let's connect</h2>
+        <div class="contact-copy">
+          <span class="section-kicker">06 — Contact</span>
+          <h2 class="section-title">Let's build something meaningful.</h2>
           <p class="section-desc">
-            Available for Software Engineering, Backend, AI/ML, and Data roles.
-            Feel free to reach out directly regarding opportunities or technical discussions.
+            Open to SDE, Backend, AI/ML, and Data opportunities. Reach out via email, phone, or
+            LinkedIn — or view my complete resume PDF directly.
           </p>
+          <div class="contact-direct">
+            <a href="mailto:yashasviijadav@gmail.com">yashasviijadav@gmail.com</a>
+            <span aria-hidden="true">·</span>
+            <a href="tel:+916352119463">+91 6352119463</a>
+          </div>
         </div>
 
         <div class="contact-actions">
-          <a href="mailto:yashasviijadav@gmail.com" class="btn btn-primary">
-            Email Me
+          <a href="mailto:yashasviijadav@gmail.com" class="btn btn-primary">Email Me</a>
+          <button type="button" class="btn btn-secondary" id="copy-email-contact">Copy Email</button>
+          <a
+            href="assets/Yashasvi_Jadav_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline"
+          >
+            Resume PDF ↗
           </a>
-          <button type="button" class="btn btn-secondary" id="copy-email-contact">
-            Copy Email
-          </button>
           <a
             href="https://www.linkedin.com/in/yashasvi-jadav/"
             target="_blank"
@@ -252,9 +286,6 @@
           >
             GitHub ↗
           </a>
-          <button type="button" class="btn btn-ghost" id="print-portfolio">
-            Save PDF
-          </button>
         </div>
       </div>
     </section>
@@ -262,8 +293,9 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>© <span id="year-now">2026</span> Yashasvi Jadav</span>
+      <span>© <span id="year-now">2026</span> Yashasvi Jadav — Gandhinagar, Gujarat</span>
       <div class="footer-links">
+        <a href="assets/Yashasvi_Jadav_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
         <a href="https://github.com/YashasviJadav03" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://www.linkedin.com/in/yashasvi-jadav/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="mailto:yashasviijadav@gmail.com">Email</a>
