@@ -11,7 +11,7 @@
   const modalCategoryEl = document.getElementById("modal-category");
   const modalTitleEl = document.getElementById("modal-title");
   const modalSubtitleEl = document.getElementById("modal-subtitle");
-  const modalMetricEl = document.getElementById("modal-metric");
+  const modalKpisEl = document.getElementById("modal-kpis");
   const modalProblemEl = document.getElementById("modal-problem");
   const modalArchEl = document.getElementById("modal-arch");
   const modalStackEl = document.getElementById("modal-stack");
@@ -166,7 +166,10 @@
     skillsGridEl.innerHTML = SKILLS.map(
       (group) => `
       <div class="skill-card">
-        <h3>${escapeHtml(group.group)}</h3>
+        <div class="skill-card-head">
+          <h3>${escapeHtml(group.group)}</h3>
+          <span class="skill-count">${group.items.length}</span>
+        </div>
         <div class="skill-list">
           ${group.items
             .map((skill) => `<span class="skill-pill">${escapeHtml(skill)}</span>`)
@@ -192,6 +195,10 @@
       .join("");
   }
 
+  function formatInlineCode(raw) {
+    return escapeHtml(raw).replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>');
+  }
+
   function openProjectModal(projectId) {
     const project = PROJECTS.find((p) => p.id === projectId);
     if (!project) return;
@@ -200,11 +207,28 @@
     modalCategoryEl.textContent = `${project.categoryLabel} • ${project.year}`;
     modalTitleEl.textContent = project.title;
     modalSubtitleEl.textContent = project.subtitle;
-    modalMetricEl.textContent = project.metric;
+
+    const kpis = Array.isArray(project.kpis) ? project.kpis : [];
+    modalKpisEl.innerHTML = kpis
+      .map(
+        (k) => `
+        <div class="modal-kpi">
+          <div class="modal-kpi-val">${escapeHtml(k.value)}</div>
+          <div class="modal-kpi-lbl">${escapeHtml(k.label)}</div>
+        </div>
+      `
+      )
+      .join("");
+
     modalProblemEl.textContent = project.problem;
 
     modalArchEl.innerHTML = project.architecture
-      .map((point) => `<li>${escapeHtml(point)}</li>`)
+      .map((item) => {
+        if (typeof item === "string") {
+          return `<li>${formatInlineCode(item)}</li>`;
+        }
+        return `<li><strong class="arch-label">${escapeHtml(item.label)}:</strong> ${formatInlineCode(item.text)}</li>`;
+      })
       .join("");
 
     modalStackEl.innerHTML = project.stack
