@@ -83,10 +83,8 @@
   function renderFilterCounts() {
     const counts = {
       all: PROJECTS.length,
-      systems: PROJECTS.filter((p) => p.category === "systems").length,
-      ai: PROJECTS.filter((p) => p.category === "ai").length,
-      fullstack: PROJECTS.filter((p) => p.category === "fullstack").length,
-      lowlevel: PROJECTS.filter((p) => p.category === "lowlevel").length
+      sde: PROJECTS.filter((p) => p.category === "sde").length,
+      aiml: PROJECTS.filter((p) => p.category === "aiml").length
     };
     Object.entries(counts).forEach(([key, count]) => {
       const el = document.querySelector(`[data-count="${key}"]`);
@@ -102,20 +100,20 @@
 
     projectsGridEl.innerHTML = filtered
       .map((project) => {
-        const stackPreview = project.stack.slice(0, 4);
+        const stackPreview = project.stack.slice(0, 5);
         const remaining = project.stack.length - stackPreview.length;
 
         return `
         <article
-          class="project-card ${project.featured ? "featured" : ""}"
+          class="project-card"
           data-project-id="${escapeHtml(project.id)}"
           tabindex="0"
           role="button"
-          aria-label="View architecture details for ${escapeHtml(project.title)}"
+          aria-label="Open case study for ${escapeHtml(project.title)}"
         >
           <div class="project-top">
-            <span class="cat-pill">${escapeHtml(project.categoryLabel)}</span>
-            ${project.featured ? '<span class="featured-badge">Featured</span>' : ""}
+            <span class="cat-label">${escapeHtml(project.categoryLabel)}</span>
+            <span class="year-label">${escapeHtml(project.year)}</span>
           </div>
 
           <h3 class="project-title">${escapeHtml(project.title)}</h3>
@@ -139,7 +137,7 @@
               class="link-action"
               data-stop-card="true"
             >
-              Code ↗
+              Repository ↗
             </a>
             ${
               project.liveUrl
@@ -155,7 +153,7 @@
                 : ""
             }
             <button type="button" class="link-details" data-open-modal="${escapeHtml(project.id)}">
-              Architecture →
+              Case Study →
             </button>
           </div>
         </article>
@@ -169,7 +167,7 @@
       (group) => `
       <div class="skill-card">
         <h3>${escapeHtml(group.group)}</h3>
-        <div class="skill-pills">
+        <div class="skill-list">
           ${group.items
             .map((skill) => `<span class="skill-pill">${escapeHtml(skill)}</span>`)
             .join("")}
@@ -183,10 +181,10 @@
     cpCardsEl.innerHTML = PROFILE.competitive
       .map(
         (cp) => `
-      <div class="cp-box ${escapeHtml(cp.accent)}">
+      <div class="cp-box">
         <div class="cp-platform">${escapeHtml(cp.platform)}</div>
         <div class="cp-rating">${escapeHtml(cp.rating)}</div>
-        <span class="cp-rank">${escapeHtml(cp.rank)}</span>
+        <div class="cp-rank">${escapeHtml(cp.rank)}</div>
         <div class="cp-detail">${escapeHtml(cp.detail)}</div>
       </div>
     `
@@ -202,7 +200,7 @@
     modalCategoryEl.textContent = `${project.categoryLabel} • ${project.year}`;
     modalTitleEl.textContent = project.title;
     modalSubtitleEl.textContent = project.subtitle;
-    modalMetricEl.textContent = `Key Benchmark / Highlight: ${project.metric}`;
+    modalMetricEl.textContent = project.metric;
     modalProblemEl.textContent = project.problem;
 
     modalArchEl.innerHTML = project.architecture
@@ -218,7 +216,7 @@
     ];
     if (project.liveUrl) {
       links.push(
-        `<a href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Open Live Demo ↗</a>`
+        `<a href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Live Demo ↗</a>`
       );
     }
     if (project.docsUrl) {
@@ -287,7 +285,7 @@
     const copyHandler = async () => {
       try {
         await navigator.clipboard.writeText(PROFILE.email);
-        showToast(`Copied ${PROFILE.email} to clipboard`);
+        showToast(`Copied ${PROFILE.email}`);
       } catch {
         showToast(`Email: ${PROFILE.email}`);
       }
