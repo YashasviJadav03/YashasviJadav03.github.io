@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yashasvi Jadav — Software Engineer Portfolio</title>
+  <meta
+    name="description"
+    content="Software Engineering Portfolio of Yashasvi Jadav (B.Tech ICT, DA-IICT). Distributed systems, backend engineering, applied AI/ML, and low-level systems."
+  />
+  <meta property="og:title" content="Yashasvi Jadav — Software Engineer Portfolio" />
+  <meta
+    property="og:description"
+    content="Distributed systems, backend engineering, applied AI/ML, and systems projects by Yashasvi Jadav."
+  />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Yashasvi Jadav Home">
+        <span class="brand-mark">YJ</span>
+        <span class="brand-text">yashasvi<span class="brand-accent">.dev</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#credentials">Credentials</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-toggle"
+          aria-label="Toggle color theme"
+          title="Toggle Dark / Light theme"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <a
+          href="https://github.com/YashasviJadav03"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-sm btn-outline"
+        >
+          GitHub
+        </a>
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="mobile-menu-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#credentials">Credentials</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero container">
+      <div class="hero-content">
+        <div class="status-pill">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Open to Software Engineering, Backend &amp; AI/ML Roles</span>
+        </div>
+
+        <h1 class="hero-title">
+          Yashasvi Jadav
+        </h1>
+        <p class="hero-role">
+          Software Engineer — Distributed Systems, Backend &amp; Applied AI
+        </p>
+        <p class="hero-bio">
+          B.Tech ICT student at <strong>DA-IICT</strong> focused on designing fault-tolerant backend
+          services, low-latency data pipelines, parameter-efficient NLP systems, and clean
+          full-stack products.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary">
+            Explore Projects
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7"></path>
+            </svg>
+          </a>
+          <button type="button" class="btn btn-secondary" id="copy-email-hero">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>yashasviijadav@gmail.com</span>
+          </button>
+          <a
+            href="https://www.linkedin.com/in/yashasvi-jadav/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-ghost"
+          >
+            LinkedIn ↗
+          </a>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="Developer Snapshot">
+        <div class="hero-card-header">
+          <img
+            src="https://avatars.githubusercontent.com/u/177905266?v=4"
+            alt="Yashasvi Jadav GitHub avatar"
+            class="avatar"
+            width="64"
+            height="64"
+          />
+          <div>
+            <div class="mono-label">@YashasviJadav03</div>
+            <div class="card-subtitle">DA-IICT • B.Tech ICT</div>
+          </div>
+        </div>
+
+        <div class="snapshot-grid" id="hero-metrics"></div>
+
+        <div class="snapshot-footer">
+          <span class="mono-tag">C++17</span>
+          <span class="mono-tag">Python</span>
+          <span class="mono-tag">Java 21</span>
+          <span class="mono-tag">Rust</span>
+          <span class="mono-tag">TypeScript</span>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Featured & All Projects -->
+    <section class="section container" id="projects">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">01 // Engineering Work</span>
+          <h2 class="section-title">Selected &amp; Deployed Projects</h2>
+          <p class="section-desc">
+            Production-oriented systems, ML pipelines, and low-level engines sourced directly from
+            my GitHub repositories. Click any project for architecture details.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
+          <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">
+            All <span class="filter-count" data-count="all">0</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="systems" role="tab" aria-selected="false">
+            Systems &amp; Backend <span class="filter-count" data-count="systems">0</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="ai" role="tab" aria-selected="false">
+            AI / ML &amp; NLP <span class="filter-count" data-count="ai">0</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="fullstack" role="tab" aria-selected="false">
+            Full-Stack &amp; Cloud <span class="filter-count" data-count="fullstack">0</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="lowlevel" role="tab" aria-selected="false">
+            C++ / Rust <span class="filter-count" data-count="lowlevel">0</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="projects-grid" id="projects-grid"></div>
+    </section>
+
+    <!-- Technical Skills -->
+    <section class="section container" id="skills">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">02 // Technical Stack</span>
+          <h2 class="section-title">Languages, Frameworks &amp; Infrastructure</h2>
+          <p class="section-desc">
+            Core technologies used across microservices, real-time streaming, machine learning, and systems programming.
+          </p>
+        </div>
+      </div>
+
+      <div class="skills-grid" id="skills-grid"></div>
+    </section>
+
+    <!-- Education & Competitive Programming -->
+    <section class="section container" id="credentials">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">03 // Background &amp; Problem Solving</span>
+          <h2 class="section-title">Education &amp; Competitive Programming</h2>
+        </div>
+      </div>
+
+      <div class="credentials-grid">
+        <article class="cred-card cred-edu">
+          <div class="cred-badge">Education</div>
+          <h3>Dhirubhai Ambani Institute of Information and Communication Technology (DA-IICT)</h3>
+          <p class="cred-sub">Bachelor of Technology (B.Tech) in Information &amp; Communication Technology</p>
+          <ul class="cred-list">
+            <li>Core Coursework: Data Structures &amp; Algorithms, DBMS, Operating Systems, Computer Networks, Cloud Computing (IT457), Software Engineering, Communication Systems.</li>
+            <li>Applied Systems Research: Led cloud lift-and-shift vs. cloud-native AWS benchmarks and digital VLSI fault simulation DSE.</li>
+          </ul>
+        </article>
+
+        <article class="cred-card cred-cp">
+          <div class="cred-badge">Algorithmic Problem Solving</div>
+          <h3>Competitive Programming</h3>
+          <p class="cred-sub">Consistent contest performance in algorithmic problem solving &amp; optimization</p>
+          <div class="cp-cards" id="cp-cards"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact / Recruiter CTA -->
+    <section class="section container" id="contact">
+      <div class="contact-panel">
+        <div class="contact-copy">
+          <span class="section-kicker">04 // Get In Touch</span>
+          <h2 class="section-title">Ready to contribute to your engineering team</h2>
+          <p class="section-desc">
+            Looking for Software Engineering internships and full-time roles across Backend,
+            Distributed Systems, Full-Stack, and Applied AI/ML. Reach out anytime — I respond promptly.
+          </p>
+        </div>
+
+        <div class="contact-actions">
+          <a href="mailto:yashasviijadav@gmail.com" class="btn btn-primary">
+            Email Me
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+          </a>
+          <button type="button" class="btn btn-secondary" id="copy-email-contact">
+            Copy Email Address
+          </button>
+          <a
+            href="https://www.linkedin.com/in/yashasvi-jadav/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline"
+          >
+            LinkedIn ↗
+          </a>
+          <a
+            href="https://github.com/YashasviJadav03"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline"
+          >
+            GitHub ↗
+          </a>
+          <button type="button" class="btn btn-ghost" id="print-portfolio">
+            Print / Save PDF
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="year-now">2026</span> Yashasvi Jadav. Built from GitHub @YashasviJadav03.</span>
+      <div class="footer-links">
+        <a href="https://github.com/YashasviJadav03" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/yashasvi-jadav/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:yashasviijadav@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Details Modal -->
+  <div class="modal-backdrop" id="project-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="modal-category" id="modal-category"></span>
+          <h3 class="modal-title" id="modal-title"></h3>
+          <p class="modal-subtitle" id="modal-subtitle"></p>
+        </div>
+        <button type="button" class="icon-btn modal-close" id="modal-close" aria-label="Close project details">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-metric-banner" id="modal-metric"></div>
+
+        <div class="modal-section">
+          <h4>Problem Context</h4>
+          <p id="modal-problem"></p>
+        </div>
+
+        <div class="modal-section">
+          <h4>Architecture &amp; Key Engineering Decisions</h4>
+          <ul id="modal-arch"></ul>
+        </div>
+
+        <div class="modal-section">
+          <h4>Tech Stack</h4>
+          <div class="modal-stack" id="modal-stack"></div>
+        </div>
+      </div>
+
+      <div class="modal-footer" id="modal-links"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/projects.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
