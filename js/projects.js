@@ -25,46 +25,15 @@ const PROFILE = {
     }
   ],
   highlights: [
-    { value: "8", label: "Curated Flagship Projects" },
+    { value: "9", label: "Curated Flagship Projects" },
     { value: "1872", label: "LeetCode Max (Knight)" },
     { value: "1415", label: "Codeforces (Specialist)" },
-    { value: "4", label: "Live Production Demos" }
+    { value: "5", label: "Live Deployed Apps" }
   ]
 };
 
 const PROJECTS = [
-  // ---- SDE & DISTRIBUTED SYSTEMS (4) ----
-  {
-    id: "opspulse",
-    title: "OpsPulse",
-    subtitle: "Multi-Tenant Uptime Monitoring & Incident SaaS",
-    category: "sde",
-    categoryLabel: "SDE & Systems",
-    year: "2026",
-    metric: "Java 21 Virtual Threads • Hibernate @TenantId • pgvector RAG",
-    summary:
-      "Microservices SaaS platform delivering strict multi-tenant isolation, concurrent HTTP health probing, RabbitMQ event pipelines, and tenant-grounded runbook retrieval.",
-    problem:
-      "Incident management platforms risk cross-tenant data leakage and leave on-call engineers searching fragmented runbooks manually during outages.",
-    architecture: [
-      "Spring Cloud Gateway centralizes JWT verification, token-bucket rate limiting, and tenant header injection.",
-      "Shared-schema multi-tenancy enforced via Hibernate 6 @TenantId with Flyway versioned migrations.",
-      "Checker service runs concurrent HTTP probes using Java 21 Virtual Threads with Semaphore backpressure.",
-      "RabbitMQ topic exchanges with Dead Letter Queues decouple check telemetry from webhook and email dispatch.",
-      "AI service chunks Markdown runbooks (~500 chars) and performs tenant-filtered cosine search in PostgreSQL pgvector."
-    ],
-    stack: [
-      "Java 21",
-      "Spring Boot 3.3",
-      "Spring Cloud Gateway",
-      "PostgreSQL + pgvector",
-      "RabbitMQ",
-      "Hibernate 6"
-    ],
-    githubUrl: "https://github.com/YashasviJadav03/OpsPulse",
-    liveUrl: null,
-    docsUrl: null
-  },
+  // ---- SDE & SYSTEMS (6) ----
   {
     id: "liveboard",
     title: "LiveBoard",
@@ -97,6 +66,37 @@ const PROJECTS = [
     docsUrl: "https://liveboard-1arv.onrender.com/docs"
   },
   {
+    id: "nextchapter",
+    title: "NextChapter",
+    subtitle: "Full-Stack Digital Library & AI Reading Platform",
+    category: "sde",
+    categoryLabel: "SDE & Systems",
+    year: "2026",
+    metric: "React 18 + FastAPI + Supabase • Built-in PDF Reader & AI Moderation",
+    summary:
+      "Modern web-based digital library offering OAuth authentication, in-browser PDF.js reading, Groq-powered AI content moderation, personalized recommendations, and reading analytics.",
+    problem:
+      "Online reading platforms often lack unified discovery, safe user-generated review moderation, and personal reading-habit analytics inside a single clean interface.",
+    architecture: [
+      "React 18 + Vite + Tailwind CSS 4 frontend with built-in PDF.js reader, vocabulary lookup, and dark/light theme persistence.",
+      "FastAPI backend integrated with Supabase for scalable storage, OAuth authentication (Google/GitHub), and admin CSV bulk uploads.",
+      "Groq-powered AI content moderation validates reviews and comments while personalized recommendation pipelines drive discovery.",
+      "Recharts dashboards track reading streaks, pages completed, and annual reading goals across user and admin consoles."
+    ],
+    stack: [
+      "React 18",
+      "FastAPI",
+      "Supabase",
+      "Tailwind CSS",
+      "PDF.js",
+      "Recharts",
+      "Groq AI"
+    ],
+    githubUrl: "https://github.com/YashasviJadav03/NextChapter",
+    liveUrl: "https://www.next-chapter.dev/",
+    docsUrl: null
+  },
+  {
     id: "quilldb",
     title: "QuillDB",
     subtitle: "Columnar SQL Query Engine in Rust",
@@ -117,6 +117,29 @@ const PROJECTS = [
     stack: ["Rust (2021)", "Columnar Storage", "Volcano Model", "SQL Parser", "Criterion"],
     githubUrl: "https://github.com/YashasviJadav03/QuillDB",
     liveUrl: null,
+    docsUrl: null
+  },
+  {
+    id: "beauty-salon-dbms",
+    title: "Beauty Salon DBMS",
+    subtitle: "Normalized Multi-Branch Relational Database & Web App",
+    category: "sde",
+    categoryLabel: "SDE & Systems",
+    year: "2025",
+    metric: "20+ BCNF-Normalized Tables • 26+ Analytical SQL Queries",
+    summary:
+      "Full-stack multi-branch salon operations platform combining BCNF-normalized relational schema design, cascading integrity constraints, live SQL analytics, and React + Node.js/Express.",
+    problem:
+      "Multi-branch service businesses struggle with appointment conflicts, fragmented inventory/billing, and inconsistent staff hierarchy tracking without normalized relational design.",
+    architecture: [
+      "Translated business rules into a complete ER diagram and 20+ relational tables normalized up to BCNF with composite keys and cascading foreign keys.",
+      "Enforced strict CHECK constraints for ratings, stock limits, and membership discounts across branch-scoped transactional tables.",
+      "Implemented 26+ complex analytical and managerial SQL queries covering staff performance, inventory flow, and revenue analytics.",
+      "Delivered a deployed React + Node.js/Express web application supporting appointments, memberships, billing, and interactive SQL execution."
+    ],
+    stack: ["React", "Node.js", "Express", "SQL", "DBMS / BCNF", "ER Modeling"],
+    githubUrl: "https://github.com/YashasviJadav03/Beauty-Salon-DataBase-Management-System",
+    liveUrl: "https://beauty-salon-database-management-system-1.onrender.com",
     docsUrl: null
   },
   {
@@ -142,38 +165,31 @@ const PROJECTS = [
     liveUrl: null,
     docsUrl: null
   },
-
-  // ---- AI / ML & DATA (4) ----
   {
-    id: "hinglish-intent",
-    title: "Hinglish Intent Classifier",
-    subtitle: "PEFT LoRA Transformer for Code-Mixed Voice-Agent NLU",
-    category: "aiml",
-    categoryLabel: "AI / ML & Data",
-    year: "2026",
-    metric: "Zero-Leakage Group Split • OOD ASR Benchmark • LoRA",
+    id: "ldpc-5g-nr",
+    title: "LDPC Decoding for 5G NR",
+    subtitle: "Hard & Soft Decision Channel Decoding in MATLAB",
+    category: "sde",
+    categoryLabel: "SDE & Systems",
+    year: "2025",
+    metric: "2–3 dB Soft-Decision Gain • 10,000 Monte Carlo Trials",
     summary:
-      "Production NLP microservice classifying Romanized Hindi-English customer transcripts, built with zero-leakage base_id splitting, OOD evaluation, and confidence fallback.",
+      "Implementation and performance validation of 5G New Radio LDPC codes (Base Graphs BG1 & BG2) comparing Bit-Flipping hard-decision and scaled Min-Sum soft-decision decoders.",
     problem:
-      "Monolingual intent classifiers degrade sharply on code-mixed Hinglish speech due to phonetic spelling variants, ASR noise, and pre-split augmentation leakage.",
+      "High-throughput 5G communication channels require near-Shannon-limit error correction with practical iterative decoding complexity.",
     architecture: [
-      "Partitioned 840 base utterances by base_id before applying isolated training augmentation (4,704 train samples), leaving val/test clean.",
-      "Automated CI gates verify zero base_id overlap between splits and enforce macro-F1 verification thresholds.",
-      "Benchmarked TF-IDF classical baselines against DistilBERT + PEFT LoRA on both In-Domain and noisy Out-of-Distribution ASR corpora.",
-      "Containerized FastAPI inference service with configurable confidence fallback (< 0.60) for ambiguous utterances."
+      "Built 5G NR LDPC encoder, BPSK modulator, and AWGN channel simulator supporting Base Graphs BG1 and BG2.",
+      "Implemented iterative Hard Decision Bit-Flipping (Tanner graph message passing) across multiple code rates (1/4, 1/3, 1/2, 3/5).",
+      "Engineered memory-optimized Soft Decision Min-Sum decoder with 0.8 LLR scaling factor, achieving 2–3 dB SNR gain over hard decision.",
+      "Validated BER, FER, and convergence (~20 iterations) over 10,000 Monte Carlo trials against the Shannon Limit and Normal Approximation."
     ],
-    stack: [
-      "PyTorch",
-      "DistilBERT",
-      "HuggingFace PEFT (LoRA)",
-      "FastAPI",
-      "Docker",
-      "GitHub Actions"
-    ],
-    githubUrl: "https://github.com/YashasviJadav03/Hinglish-Intent-Classifier",
-    liveUrl: "https://hinglish-intent-classifier.onrender.com/",
-    docsUrl: "https://hinglish-intent-classifier.onrender.com/docs"
+    stack: ["MATLAB", "5G NR LDPC", "AWGN / BPSK", "Monte Carlo Simulation", "Signal Processing"],
+    githubUrl: "https://github.com/YashasviJadav03/LDPC-Decoding-for-5G-NR",
+    liveUrl: null,
+    docsUrl: null
   },
+
+  // ---- AI / ML & DATA (3) ----
   {
     id: "deskmate",
     title: "DeskMate",
@@ -263,37 +279,37 @@ const SKILLS = [
     items: [
       "C++17",
       "Python",
-      "Java 21",
       "Rust",
       "SQL",
       "JavaScript / TypeScript",
+      "MATLAB",
       "DSA",
       "System Design"
     ]
   },
   {
-    group: "Backend & Distributed Systems",
+    group: "Backend & Web Systems",
     items: [
-      "Spring Boot 3",
-      "Spring Cloud Gateway",
       "FastAPI",
-      "RabbitMQ",
+      "Node.js / Express",
+      "React 18 / 19",
       "WebSockets",
-      "Hibernate 6",
+      "Tailwind CSS",
+      "Supabase",
       "REST APIs"
     ]
   },
   {
     group: "AI, ML & Data Engineering",
     items: [
-      "PyTorch",
-      "PEFT (LoRA)",
       "LangGraph",
       "ChromaDB",
-      "pgvector",
+      "Groq / Gemini APIs",
       "XGBoost & SHAP",
       "Scikit-Learn",
-      "Pandas / NumPy / SciPy"
+      "Pandas / NumPy / SciPy",
+      "Bayesian Ranking",
+      "Streamlit"
     ]
   },
   {
@@ -301,12 +317,12 @@ const SKILLS = [
     items: [
       "PostgreSQL",
       "Redis",
+      "MySQL",
       "Docker & Compose",
       "Kubernetes",
-      "AWS (EC2, RDS)",
       "Prometheus & Grafana",
       "GitHub Actions",
-      "React / Vite"
+      "Linux"
     ]
   }
 ];
