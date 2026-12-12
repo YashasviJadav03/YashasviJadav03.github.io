@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   <div class="bg-grid" aria-hidden="true"></div>
 
   <!-- Navigation -->
@@ -224,12 +225,19 @@
         <span class="section-kicker">04 — Technical Stack</span>
         <h2 class="section-title">Everything I Build With</h2>
         <p class="section-desc">
-          Languages, frameworks, databases, ML/GenAI tooling, and fundamentals drawn from my
-          resume and GitHub repositories.
+          Filter by domain or click any technology to see which flagship projects use it.
         </p>
       </div>
 
-      <div class="skills-grid" id="skills-grid"></div>
+      <div class="skills-explorer">
+        <div class="skills-tabs" id="skills-tabs" role="tablist" aria-label="Skill categories"></div>
+        <div class="skills-stage">
+          <div class="skills-cloud" id="skills-cloud"></div>
+          <div class="skills-inspector" id="skills-inspector">
+            <span class="inspector-hint">Select any skill pill above to inspect matching projects.</span>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- 05 / Education -->

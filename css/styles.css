@@ -63,6 +63,18 @@ body {
   transition: background-color 0.22s ease, color 0.22s ease;
 }
 
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  z-index: 70;
+  background: linear-gradient(90deg, var(--accent), var(--accent-hover));
+  transition: width 0.08s linear;
+  pointer-events: none;
+}
+
 .bg-grid {
   position: fixed;
   inset: 0;
@@ -75,7 +87,19 @@ body {
   pointer-events: none;
 }
 
-html[data-theme="light"] .bg-grid {
+html[data-theme="light"] .scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  z-index: 70;
+  background: linear-gradient(90deg, var(--accent), var(--accent-hover));
+  transition: width 0.08s linear;
+  pointer-events: none;
+}
+
+.bg-grid {
   background-image:
     linear-gradient(to right, rgba(18, 21, 26, 0.04) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(18, 21, 26, 0.04) 1px, transparent 1px);
@@ -147,8 +171,13 @@ html[data-theme="light"] .bg-grid {
   transition: color 0.16s ease;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a.active {
   color: var(--text);
+}
+
+.nav-links a.active {
+  color: var(--accent);
 }
 
 .nav-actions {
@@ -813,36 +842,186 @@ html[data-theme="light"] .icon-sun {
   line-height: 1.64;
 }
 
-/* Skills — Balanced 3x2 Pillar Grid */
-.skills-grid {
+.project-card,
+.bento-card,
+.info-card,
+.exp-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.project-card::after,
+.bento-card::after,
+.info-card::after,
+.exp-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    420px circle at var(--mx, -50%) var(--my, -50%),
+    color-mix(in srgb, var(--accent) 10%, transparent),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.project-card:hover::after,
+.bento-card:hover::after,
+.info-card:hover::after,
+.exp-card:hover::after {
+  opacity: 1;
+}
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Skills — Interactive Tabbed Explorer */
+.skills-explorer {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.2rem;
+  grid-template-columns: 260px 1fr;
+  gap: 1.35rem;
+  align-items: stretch;
 }
 
-.skill-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 1.35rem;
+.skills-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
 }
 
-.skill-card-head {
+.skill-tab-btn {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
-  margin-bottom: 0.95rem;
-  padding-bottom: 0.65rem;
-  border-bottom: 1px solid var(--border);
+  gap: 0.65rem;
+  width: 100%;
+  padding: 0.72rem 0.95rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.16s ease;
 }
 
-.skill-card h3 {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 0.96rem;
-  font-weight: 600;
+.skill-tab-btn:hover {
+  border-color: var(--border-strong);
   color: var(--text);
+  background: var(--bg-card-hover);
+}
+
+.skill-tab-btn.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.skill-tab-btn.active .skill-count {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.skills-stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+}
+
+.skills-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-content: flex-start;
+}
+
+.skill-pill {
+  font-family: var(--font-sans);
+  font-size: 0.83rem;
+  font-weight: 500;
+  padding: 0.42rem 0.82rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.skill-pill:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+  transform: translateY(-1px);
+}
+
+.skill-pill.active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.skills-inspector {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  min-height: 46px;
+}
+
+.inspector-hint {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-subtle);
+}
+
+.inspector-label {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.inspector-project-btn {
+  padding: 0.28rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  background: var(--accent-soft);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.inspector-project-btn:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
 .skill-count {
@@ -853,21 +1032,6 @@ html[data-theme="light"] .icon-sun {
   background: var(--accent-soft);
   padding: 0.16rem 0.5rem;
   border-radius: 999px;
-}
-
-.skill-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-
-.skill-pill {
-  font-size: 0.79rem;
-  padding: 0.28rem 0.6rem;
-  border-radius: 6px;
-  border: 1px solid var(--border);
-  color: var(--text-muted);
-  background: color-mix(in srgb, var(--bg) 50%, transparent);
 }
 
 /* Education Timeline */
@@ -1189,8 +1353,17 @@ html[data-theme="light"] .icon-sun {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .skills-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .skills-explorer {
+    grid-template-columns: 1fr;
+  }
+
+  .skills-tabs {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .skill-tab-btn {
+    width: auto;
   }
 
   .beyond-grid {
@@ -1208,8 +1381,7 @@ html[data-theme="light"] .icon-sun {
   }
 
   .bento-grid,
-  .projects-grid,
-  .skills-grid {
+  .projects-grid {
     grid-template-columns: 1fr;
   }
 

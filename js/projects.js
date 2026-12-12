@@ -72,7 +72,12 @@ const PROFILE = {
     {
       badge: "Top 5.52% Globally",
       title: "LeetCode Knight (1872)",
-      text: "Codeforces Specialist (Max Rating: `1415`) and `900+` problems solved across LeetCode, Codeforces, and GeeksforGeeks."
+      text: "Max contest rating of `1872` on LeetCode, ranking in the top `5.52%` globally across rated contests."
+    },
+    {
+      badge: "900+ Problems Solved",
+      title: "Codeforces Specialist (1415)",
+      text: "Max rating of `1415` on Codeforces, with `900+` algorithmic problems solved across LeetCode, Codeforces, and GeeksforGeeks."
     },
     {
       badge: "100% Score",

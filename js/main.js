@@ -1,13 +1,17 @@
 (function () {
   const root = document.documentElement;
+  const scrollProgressEl = document.getElementById("scroll-progress");
   const bentoGridEl = document.getElementById("bento-grid");
   const experienceListEl = document.getElementById("experience-list");
   const projectsGridEl = document.getElementById("projects-grid");
   const leadershipListEl = document.getElementById("leadership-list");
   const achievementsListEl = document.getElementById("achievements-list");
-  const skillsGridEl = document.getElementById("skills-grid");
+  const skillsTabsEl = document.getElementById("skills-tabs");
+  const skillsCloudEl = document.getElementById("skills-cloud");
+  const skillsInspectorEl = document.getElementById("skills-inspector");
   const educationListEl = document.getElementById("education-list");
   const filterButtons = Array.from(document.querySelectorAll(".filter-btn"));
+  const navLinks = Array.from(document.querySelectorAll(".nav-links a"));
 
   const modalEl = document.getElementById("project-modal");
   const modalCloseBtn = document.getElementById("modal-close");
@@ -26,6 +30,8 @@
   const toastEl = document.getElementById("toast");
 
   let activeFilter = "all";
+  let activeSkillGroup = "All";
+  let activeSkillItem = null;
   let toastTimeout = null;
   let lastFocusedEl = null;
 
@@ -237,22 +243,87 @@
       .join("");
   }
 
-  function renderSkills() {
-    skillsGridEl.innerHTML = SKILLS.map(
-      (group) => `
-      <div class="skill-card">
-        <div class="skill-card-head">
-          <h3>${escapeHtml(group.group)}</h3>
-          <span class="skill-count">${group.items.length}</span>
-        </div>
-        <div class="skill-list">
-          ${group.items
-            .map((skill) => `<span class="skill-pill">${escapeHtml(skill)}</span>`)
-            .join("")}
-        </div>
-      </div>
-    `
-    ).join("");
+  function findProjectsForSkill(skillName) {
+    const tokens = skillName
+      .toLowerCase()
+      .replace(/[()]/g, " ")
+      .split(/[,/&·]+|\s+/)
+      .map((t) => t.trim())
+      .filter((t) => t.length >= 3 && !["and", "the", "for", "with"].includes(t));
+
+    return PROJECTS.filter((p) => {
+      const haystack = `${p.title} ${p.subtitle} ${p.summary} ${p.stack.join(" ")} ${p.architecture
+        .map((a) => (typeof a === "string" ? a : `${a.label} ${a.text}`))
+        .join(" ")}`.toLowerCase();
+
+      return tokens.some((tok) => haystack.includes(tok));
+    });
+  }
+
+  function renderSkillsExplorer() {
+    const totalCount = SKILLS.reduce((acc, g) => acc + g.items.length, 0);
+    const tabs = [{ group: "All", count: totalCount }].concat(
+      SKILLS.map((g) => ({ group: g.group, count: g.items.length }))
+    );
+
+    skillsTabsEl.innerHTML = tabs
+      .map(
+        (t) => `
+        <button
+          type="button"
+          class="skill-tab-btn ${activeSkillGroup === t.group ? "active" : ""}"
+          data-skill-group="${escapeHtml(t.group)}"
+          role="tab"
+          aria-selected="${activeSkillGroup === t.group}"
+        >
+          <span>${escapeHtml(t.group)}</span>
+          <span class="skill-count">${t.count}</span>
+        </button>
+      `
+      )
+      .join("");
+
+    const items =
+      activeSkillGroup === "All"
+        ? SKILLS.flatMap((g) => g.items)
+        : (SKILLS.find((g) => g.group === activeSkillGroup) || { items: [] }).items;
+
+    skillsCloudEl.innerHTML = items
+      .map(
+        (skill) => `
+        <button
+          type="button"
+          class="skill-pill ${activeSkillItem === skill ? "active" : ""}"
+          data-skill-item="${escapeHtml(skill)}"
+        >
+          ${escapeHtml(skill)}
+        </button>
+      `
+      )
+      .join("");
+
+    if (!activeSkillItem) {
+      skillsInspectorEl.innerHTML =
+        '<span class="inspector-hint">Click any technology above to inspect where it is implemented.</span>';
+    } else {
+      const matches = findProjectsForSkill(activeSkillItem);
+      if (matches.length === 0) {
+        skillsInspectorEl.innerHTML = `<span class="inspector-label">${escapeHtml(
+          activeSkillItem
+        )}</span><span>Applied across coursework, competitive programming, and earlier GitHub repositories.</span>`;
+      } else {
+        skillsInspectorEl.innerHTML = `<span class="inspector-label">${escapeHtml(
+          activeSkillItem
+        )} →</span>${matches
+          .map(
+            (m) =>
+              `<button type="button" class="inspector-project-btn" data-open-modal="${escapeHtml(
+                m.id
+              )}">${escapeHtml(m.title)}</button>`
+          )
+          .join("")}`;
+      }
+    }
   }
 
   function renderEducation() {
@@ -339,6 +410,58 @@
     }
   }
 
+  function initScrollEffects() {
+    const sections = Array.from(document.querySelectorAll("main > section[id]"));
+    const onScroll = () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+      if (scrollProgressEl) scrollProgressEl.style.width = `${pct}%`;
+
+      let currentId = "";
+      for (const sec of sections) {
+        if (sec.offsetTop - 130 <= scrollTop) {
+          currentId = sec.id;
+        }
+      }
+      navLinks.forEach((link) => {
+        link.classList.toggle("active", link.getAttribute("href") === `#${currentId}`);
+      });
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    const revealTargets = document.querySelectorAll(
+      ".section, .bento-card, .project-card, .info-card, .edu-card"
+    );
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08 }
+      );
+      revealTargets.forEach((el) => {
+        el.classList.add("reveal");
+        observer.observe(el);
+      });
+    }
+
+    document.addEventListener("mousemove", (e) => {
+      const card = e.target.closest(".project-card, .bento-card, .info-card, .exp-card");
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+      card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+    });
+  }
+
   function initEvents() {
     filterButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -350,6 +473,27 @@
         });
         renderProjects();
       });
+    });
+
+    skillsTabsEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-skill-group]");
+      if (!btn) return;
+      activeSkillGroup = btn.getAttribute("data-skill-group");
+      activeSkillItem = null;
+      renderSkillsExplorer();
+    });
+
+    skillsCloudEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-skill-item]");
+      if (!btn) return;
+      const clicked = btn.getAttribute("data-skill-item");
+      activeSkillItem = activeSkillItem === clicked ? null : clicked;
+      renderSkillsExplorer();
+    });
+
+    skillsInspectorEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-open-modal]");
+      if (btn) openProjectModal(btn.getAttribute("data-open-modal"));
     });
 
     projectsGridEl.addEventListener("click", (e) => {
@@ -405,7 +549,8 @@
   renderFilterCounts();
   renderProjects();
   renderBeyond();
-  renderSkills();
+  renderSkillsExplorer();
   renderEducation();
   initEvents();
+  initScrollEffects();
 })();
