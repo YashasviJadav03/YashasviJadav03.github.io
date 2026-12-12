@@ -16,12 +16,12 @@ const PROFILE = {
     {
       label: "Experience",
       value: "ML Intern",
-      meta: "CandidRoot Solutions · 0.844 AUC"
+      meta: "CandidRoot Solutions · May–Jul 2026"
     },
     {
-      label: "Competitive Programming",
-      value: "Top 5.52%",
-      meta: "LeetCode 1872 · CF 1415 · 900+ Solved"
+      label: "LeetCode",
+      value: "1872 Knight",
+      meta: "Top 5.52% Globally · 900+ Solved"
     },
     {
       label: "Academics",
@@ -29,9 +29,9 @@ const PROFILE = {
       meta: "B.Tech ICT · DA-IICT (2023–Present)"
     },
     {
-      label: "Beyond Code",
-      value: "Design & PR",
-      meta: "IEEE-IAS · I-Fest · Business Club"
+      label: "Codeforces",
+      value: "1415 Specialist",
+      meta: "Competitive Programming"
     }
   ],
   experience: [
