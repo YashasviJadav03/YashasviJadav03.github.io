@@ -12,6 +12,36 @@ const PROFILE = {
   linkedin: "https://www.linkedin.com/in/yashasvi-jadav/",
   resumeUrl: "assets/Yashasvi_Jadav_Resume.pdf",
   avatar: "https://avatars.githubusercontent.com/u/177905266?v=4",
+  about: {
+    headline: "Engineer by training, visual thinker by habit.",
+    story: [
+      "From Army Public School in Dhrangadhra to final-year B.Tech ICT at DA-IICT (8.15 CPI), I've always been drawn to two things that rarely live in the same room: low-level algorithmic rigor and clean visual communication.",
+      "Outside code, leading graphic design for IEEE-IAS and Public Relations for I-Fest taught me how to make complex technical work clear to anyone in seconds—a habit I bring into every API, dashboard, and ML pipeline I ship."
+    ],
+    lenses: [
+      {
+        id: "systems",
+        label: "Systems & Backend",
+        summary:
+          "I design fast, predictable backends—from Redis Sorted Set ranking engines sustaining >430 req/s to a batched Rust SQL engine cutting 100K-row query latency by 2.33×.",
+        proof: "LiveBoard · QuillDB · Beauty Salon DBMS · Fault Simulation DSE"
+      },
+      {
+        id: "aiml",
+        label: "Applied AI & Data",
+        summary:
+          "I build ML systems that business teams can actually trust and act on—combining leakage-free validation, SHAP explainability, cost-sensitive thresholds, and LangGraph RAG.",
+        proof: "CandidRoot ML Intern · DeskMate · Trust Scoring · Churn Prediction"
+      },
+      {
+        id: "ownership",
+        label: "Design & Ownership",
+        summary:
+          "Whether coordinating I-Fest outreach or shipping full-stack apps with React and FastAPI, I care about clarity, documentation, and end-to-end execution.",
+        proof: "NextChapter · IEEE-IAS Design Lead · Business Club · I-Fest PR"
+      }
+    ]
+  },
   bento: [
     {
       label: "Experience",

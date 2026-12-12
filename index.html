@@ -35,15 +35,25 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#about">About</a>
         <a href="#experience">Experience</a>
         <a href="#projects">Work</a>
         <a href="#leadership">Leadership</a>
         <a href="#skills">Skills</a>
-        <a href="#education">Education</a>
         <a href="#contact">Contact</a>
       </nav>
 
       <div class="nav-actions">
+        <button
+          type="button"
+          class="cmd-trigger"
+          id="cmd-open-btn"
+          aria-label="Open quick command menu"
+          title="Quick Command Menu (Ctrl+K)"
+        >
+          <span>Search</span>
+          <kbd>Ctrl K</kbd>
+        </button>
         <button
           type="button"
           class="icon-btn"
@@ -84,6 +94,7 @@
     </div>
 
     <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <a href="#about">About</a>
       <a href="#experience">Experience</a>
       <a href="#projects">Work</a>
       <a href="#leadership">Leadership</a>
@@ -92,6 +103,36 @@
       <a href="#contact">Contact</a>
     </div>
   </header>
+
+  <!-- Fixed Minimalist Side Rails (Desktop) -->
+  <aside class="side-rail side-rail-left" aria-label="Social links">
+    <a href="https://github.com/YashasviJadav03" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+      </svg>
+    </a>
+    <a href="https://www.linkedin.com/in/yashasvi-jadav/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+        <rect x="2" y="9" width="4" height="12"></rect>
+        <circle cx="4" cy="4" r="2"></circle>
+      </svg>
+    </a>
+    <a href="assets/Yashasvi_Jadav_Resume.pdf" target="_blank" rel="noopener noreferrer" aria-label="Resume PDF" title="Resume PDF">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+        <polyline points="14 2 14 8 20 8"></polyline>
+        <line x1="16" y1="13" x2="8" y2="13"></line>
+        <line x1="16" y1="17" x2="8" y2="17"></line>
+      </svg>
+    </a>
+    <span class="rail-line" aria-hidden="true"></span>
+  </aside>
+
+  <aside class="side-rail side-rail-right" aria-label="Email">
+    <a href="mailto:yashasviijadav@gmail.com" class="rail-email">yashasviijadav@gmail.com</a>
+    <span class="rail-line" aria-hidden="true"></span>
+  </aside>
 
   <main>
     <!-- Hero — Editorial Asymmetric Portrait -->
@@ -159,6 +200,22 @@
     <!-- Bento Snapshot Strip -->
     <section class="bento-strip container" aria-label="Career highlights">
       <div class="bento-grid" id="bento-grid"></div>
+    </section>
+
+    <!-- 00 / About & Story -->
+    <section class="section container" id="about">
+      <div class="section-header">
+        <span class="section-kicker">00 — About</span>
+        <h2 class="section-title" id="about-headline">Engineer by training, visual thinker by habit.</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-story" id="about-story"></div>
+        <div class="about-lenses">
+          <div class="lens-tabs" id="lens-tabs" role="tablist" aria-label="Engineering focus areas"></div>
+          <div class="lens-panel" id="lens-panel"></div>
+        </div>
+      </div>
     </section>
 
     <!-- 01 / Experience -->
@@ -351,6 +408,27 @@
       </div>
 
       <div class="modal-footer" id="modal-links"></div>
+    </div>
+  </div>
+
+  <!-- Command Palette (Ctrl+K) -->
+  <div class="cmd-backdrop" id="cmd-modal" hidden role="dialog" aria-modal="true" aria-label="Quick command menu">
+    <div class="cmd-dialog">
+      <div class="cmd-input-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          type="text"
+          id="cmd-input"
+          class="cmd-input"
+          placeholder="Jump to section, open project, copy email, or toggle theme..."
+          autocomplete="off"
+        />
+        <kbd class="cmd-esc">ESC</kbd>
+      </div>
+      <div class="cmd-list" id="cmd-list" role="listbox"></div>
     </div>
   </div>
 

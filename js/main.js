@@ -2,6 +2,10 @@
   const root = document.documentElement;
   const scrollProgressEl = document.getElementById("scroll-progress");
   const bentoGridEl = document.getElementById("bento-grid");
+  const aboutHeadlineEl = document.getElementById("about-headline");
+  const aboutStoryEl = document.getElementById("about-story");
+  const lensTabsEl = document.getElementById("lens-tabs");
+  const lensPanelEl = document.getElementById("lens-panel");
   const experienceListEl = document.getElementById("experience-list");
   const projectsGridEl = document.getElementById("projects-grid");
   const leadershipListEl = document.getElementById("leadership-list");
@@ -24,14 +28,21 @@
   const modalStackEl = document.getElementById("modal-stack");
   const modalLinksEl = document.getElementById("modal-links");
 
+  const cmdOpenBtn = document.getElementById("cmd-open-btn");
+  const cmdModalEl = document.getElementById("cmd-modal");
+  const cmdInputEl = document.getElementById("cmd-input");
+  const cmdListEl = document.getElementById("cmd-list");
+
   const themeToggleBtn = document.getElementById("theme-toggle");
   const mobileMenuBtn = document.getElementById("mobile-menu-toggle");
   const mobileDrawer = document.getElementById("mobile-drawer");
   const toastEl = document.getElementById("toast");
 
   let activeFilter = "all";
+  let activeLensId = PROFILE.about.lenses[0].id;
   let activeSkillGroup = "All";
   let activeSkillItem = null;
+  let cmdSelectedIdx = 0;
   let toastTimeout = null;
   let lastFocusedEl = null;
 
@@ -57,16 +68,18 @@
     return escapeHtml(raw).replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>');
   }
 
+  function toggleTheme() {
+    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    localStorage.setItem("yj-portfolio-theme", next);
+  }
+
   function initTheme() {
     const saved = localStorage.getItem("yj-portfolio-theme");
     if (saved === "light" || saved === "dark") {
       root.setAttribute("data-theme", saved);
     }
-    themeToggleBtn.addEventListener("click", () => {
-      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      root.setAttribute("data-theme", next);
-      localStorage.setItem("yj-portfolio-theme", next);
-    });
+    themeToggleBtn.addEventListener("click", toggleTheme);
   }
 
   function initMobileMenu() {
@@ -101,6 +114,35 @@
       `
       )
       .join("");
+  }
+
+  function renderAbout() {
+    aboutHeadlineEl.textContent = PROFILE.about.headline;
+    aboutStoryEl.innerHTML = PROFILE.about.story
+      .map((p) => `<p>${escapeHtml(p)}</p>`)
+      .join("");
+
+    lensTabsEl.innerHTML = PROFILE.about.lenses
+      .map(
+        (lens) => `
+        <button
+          type="button"
+          class="lens-btn ${lens.id === activeLensId ? "active" : ""}"
+          data-lens-id="${escapeHtml(lens.id)}"
+          role="tab"
+          aria-selected="${lens.id === activeLensId}"
+        >
+          ${escapeHtml(lens.label)}
+        </button>
+      `
+      )
+      .join("");
+
+    const active = PROFILE.about.lenses.find((l) => l.id === activeLensId) || PROFILE.about.lenses[0];
+    lensPanelEl.innerHTML = `
+      <p class="lens-summary">${escapeHtml(active.summary)}</p>
+      <div class="lens-proof">${escapeHtml(active.proof)}</div>
+    `;
   }
 
   function renderExperience() {
@@ -410,6 +452,83 @@
     }
   }
 
+  function buildCommandItems() {
+    const items = [
+      { label: "Jump to About & Story", type: "Section", run: () => document.getElementById("about").scrollIntoView() },
+      { label: "Jump to Experience (CandidRoot)", type: "Section", run: () => document.getElementById("experience").scrollIntoView() },
+      { label: "Jump to Flagship Projects", type: "Section", run: () => document.getElementById("projects").scrollIntoView() },
+      { label: "Jump to Leadership & Achievements", type: "Section", run: () => document.getElementById("leadership").scrollIntoView() },
+      { label: "Jump to Technical Stack", type: "Section", run: () => document.getElementById("skills").scrollIntoView() },
+      { label: "Jump to Education", type: "Section", run: () => document.getElementById("education").scrollIntoView() },
+      { label: "Open Resume PDF", type: "Action", run: () => window.open(PROFILE.resumeUrl, "_blank", "noopener") },
+      { label: "Copy Email (yashasviijadav@gmail.com)", type: "Action", run: () => copyEmail() },
+      { label: "Toggle Dark / Light Theme", type: "Action", run: () => toggleTheme() }
+    ];
+
+    PROJECTS.forEach((p) => {
+      items.push({
+        label: `Case Study: ${p.title}`,
+        type: p.categoryLabel,
+        run: () => openProjectModal(p.id)
+      });
+    });
+
+    return items;
+  }
+
+  const CMD_ITEMS = buildCommandItems();
+
+  function renderCmdList(query) {
+    const q = (query || "").trim().toLowerCase();
+    const filtered = q
+      ? CMD_ITEMS.filter((i) => `${i.label} ${i.type}`.toLowerCase().includes(q))
+      : CMD_ITEMS;
+
+    if (cmdSelectedIdx >= filtered.length) cmdSelectedIdx = 0;
+
+    cmdListEl.innerHTML = filtered.length
+      ? filtered
+          .map(
+            (item, idx) => `
+          <button
+            type="button"
+            class="cmd-item ${idx === cmdSelectedIdx ? "selected" : ""}"
+            data-cmd-idx="${idx}"
+            role="option"
+            aria-selected="${idx === cmdSelectedIdx}"
+          >
+            <span>${escapeHtml(item.label)}</span>
+            <span class="cmd-item-type">${escapeHtml(item.type)}</span>
+          </button>
+        `
+          )
+          .join("")
+      : '<div class="inspector-hint" style="padding: 0.75rem 0.85rem;">No matching commands.</div>';
+
+    cmdListEl._filtered = filtered;
+  }
+
+  function openCmdModal() {
+    cmdModalEl.removeAttribute("hidden");
+    cmdInputEl.value = "";
+    cmdSelectedIdx = 0;
+    renderCmdList("");
+    cmdInputEl.focus();
+  }
+
+  function closeCmdModal() {
+    cmdModalEl.setAttribute("hidden", "");
+  }
+
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(PROFILE.email);
+      showToast(`Copied ${PROFILE.email}`);
+    } catch {
+      showToast(`Email: ${PROFILE.email}`);
+    }
+  }
+
   function initScrollEffects() {
     const sections = Array.from(document.querySelectorAll("main > section[id]"));
     const onScroll = () => {
@@ -463,6 +582,13 @@
   }
 
   function initEvents() {
+    lensTabsEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-lens-id]");
+      if (!btn) return;
+      activeLensId = btn.getAttribute("data-lens-id");
+      renderAbout();
+    });
+
     filterButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         activeFilter = btn.getAttribute("data-filter");
@@ -520,23 +646,57 @@
       if (e.target === modalEl) closeProjectModal();
     });
 
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !modalEl.hasAttribute("hidden")) {
-        closeProjectModal();
+    cmdOpenBtn.addEventListener("click", openCmdModal);
+    cmdModalEl.addEventListener("click", (e) => {
+      if (e.target === cmdModalEl) closeCmdModal();
+    });
+
+    cmdInputEl.addEventListener("input", () => {
+      cmdSelectedIdx = 0;
+      renderCmdList(cmdInputEl.value);
+    });
+
+    cmdInputEl.addEventListener("keydown", (e) => {
+      const filtered = cmdListEl._filtered || [];
+      if (e.key === "ArrowDown" && filtered.length) {
+        e.preventDefault();
+        cmdSelectedIdx = (cmdSelectedIdx + 1) % filtered.length;
+        renderCmdList(cmdInputEl.value);
+      } else if (e.key === "ArrowUp" && filtered.length) {
+        e.preventDefault();
+        cmdSelectedIdx = (cmdSelectedIdx - 1 + filtered.length) % filtered.length;
+        renderCmdList(cmdInputEl.value);
+      } else if (e.key === "Enter" && filtered[cmdSelectedIdx]) {
+        e.preventDefault();
+        closeCmdModal();
+        filtered[cmdSelectedIdx].run();
       }
     });
 
-    const copyHandler = async () => {
-      try {
-        await navigator.clipboard.writeText(PROFILE.email);
-        showToast(`Copied ${PROFILE.email}`);
-      } catch {
-        showToast(`Email: ${PROFILE.email}`);
+    cmdListEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-cmd-idx]");
+      if (!btn) return;
+      const idx = Number(btn.getAttribute("data-cmd-idx"));
+      const item = (cmdListEl._filtered || [])[idx];
+      if (item) {
+        closeCmdModal();
+        item.run();
       }
-    };
+    });
 
-    document.getElementById("copy-email-hero").addEventListener("click", copyHandler);
-    document.getElementById("copy-email-contact").addEventListener("click", copyHandler);
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        if (cmdModalEl.hasAttribute("hidden")) openCmdModal();
+        else closeCmdModal();
+      } else if (e.key === "Escape") {
+        if (!cmdModalEl.hasAttribute("hidden")) closeCmdModal();
+        else if (!modalEl.hasAttribute("hidden")) closeProjectModal();
+      }
+    });
+
+    document.getElementById("copy-email-hero").addEventListener("click", copyEmail);
+    document.getElementById("copy-email-contact").addEventListener("click", copyEmail);
 
     const yearEl = document.getElementById("year-now");
     if (yearEl) yearEl.textContent = String(new Date().getFullYear());
@@ -545,6 +705,7 @@
   initTheme();
   initMobileMenu();
   renderBento();
+  renderAbout();
   renderExperience();
   renderFilterCounts();
   renderProjects();
