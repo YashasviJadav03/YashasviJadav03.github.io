@@ -37,6 +37,7 @@
   const mobileMenuBtn = document.getElementById("mobile-menu-toggle");
   const mobileDrawer = document.getElementById("mobile-drawer");
   const toastEl = document.getElementById("toast");
+  const backToTopBtn = document.getElementById("back-to-top");
 
   let activeFilter = "all";
   let activeLensId = PROFILE.about.lenses[0].id;
@@ -102,15 +103,27 @@
     });
   }
 
+  function jumpToElement(id) {
+    const target = document.getElementById(id);
+    if (!target) return;
+    target.scrollIntoView({ behavior: "smooth", block: "center" });
+    target.classList.remove("target-flash");
+    void target.offsetWidth;
+    target.classList.add("target-flash");
+  }
+
   function renderBento() {
     bentoGridEl.innerHTML = PROFILE.bento
       .map(
         (item) => `
-        <div class="bento-card">
-          <div class="bento-label">${escapeHtml(item.label)}</div>
+        <button type="button" class="bento-card" data-scroll-target="${escapeHtml(item.scrollTo)}">
+          <div class="bento-head">
+            <span class="bento-label">${escapeHtml(item.label)}</span>
+            <span class="bento-arrow" aria-hidden="true">↗</span>
+          </div>
           <div class="bento-value">${escapeHtml(item.value)}</div>
           <div class="bento-meta">${escapeHtml(item.meta)}</div>
-        </div>
+        </button>
       `
       )
       .join("");
@@ -141,7 +154,22 @@
     const active = PROFILE.about.lenses.find((l) => l.id === activeLensId) || PROFILE.about.lenses[0];
     lensPanelEl.innerHTML = `
       <p class="lens-summary">${escapeHtml(active.summary)}</p>
-      <div class="lens-proof">${escapeHtml(active.proof)}</div>
+      <div class="lens-links">
+        ${active.links
+          .map(
+            (lnk) => `
+            <button
+              type="button"
+              class="connect-chip"
+              data-link-type="${escapeHtml(lnk.type)}"
+              data-link-target="${escapeHtml(lnk.target)}"
+            >
+              ${escapeHtml(lnk.label)} →
+            </button>
+          `
+          )
+          .join("")}
+      </div>
     `;
   }
 
@@ -149,7 +177,7 @@
     experienceListEl.innerHTML = PROFILE.experience
       .map(
         (exp) => `
-        <article class="exp-card">
+        <article class="exp-card" id="${escapeHtml(exp.id)}">
           <div class="exp-top">
             <div>
               <h3 class="exp-role">${escapeHtml(exp.role)}</h3>
@@ -165,6 +193,16 @@
               )
               .join("")}
           </ul>
+          ${
+            exp.relatedProjectId
+              ? `<div class="exp-footer">
+                  <span>Built during this internship:</span>
+                  <button type="button" class="connect-chip" data-open-modal="${escapeHtml(exp.relatedProjectId)}">
+                    ${escapeHtml(exp.relatedProjectLabel)} Case Study →
+                  </button>
+                </div>`
+              : ""
+          }
         </article>
       `
       )
@@ -237,9 +275,10 @@
                     href="${escapeHtml(project.liveUrl)}"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="link-action link-live"
+                    class="link-action link-live live-pill"
                     data-stop-card="true"
                   >
+                    <span class="live-dot" aria-hidden="true"></span>
                     Live Demo ↗
                   </a>`
                 : ""
@@ -258,7 +297,7 @@
     leadershipListEl.innerHTML = PROFILE.leadership
       .map(
         (item) => `
-        <article class="info-card">
+        <article class="info-card" id="${escapeHtml(item.id)}">
           <div class="info-card-top">
             <span class="info-badge">${escapeHtml(item.role)}</span>
             <span class="info-period">${escapeHtml(item.period)}</span>
@@ -273,7 +312,7 @@
     achievementsListEl.innerHTML = PROFILE.achievements
       .map(
         (item) => `
-        <article class="info-card">
+        <article class="info-card" id="${escapeHtml(item.id)}">
           <div class="info-card-top">
             <span class="info-badge">${escapeHtml(item.badge)}</span>
           </div>
@@ -372,7 +411,7 @@
     educationListEl.innerHTML = PROFILE.education
       .map(
         (edu) => `
-        <article class="edu-card">
+        <article class="edu-card" id="${escapeHtml(edu.id)}">
           <div>
             <h3 class="edu-school">${escapeHtml(edu.school)}</h3>
             <p class="edu-degree">${escapeHtml(edu.degree)} · ${escapeHtml(edu.location)}</p>
@@ -382,6 +421,19 @@
             <div class="edu-period">${escapeHtml(edu.period)}</div>
           </div>
           ${edu.notes ? `<p class="edu-notes">${escapeHtml(edu.notes)}</p>` : ""}
+          ${
+            edu.projectLinks
+              ? `<div class="edu-links">
+                  <span class="edu-links-label">Coursework Projects:</span>
+                  ${edu.projectLinks
+                    .map(
+                      (pl) =>
+                        `<button type="button" class="connect-chip" data-open-modal="${escapeHtml(pl.id)}">${escapeHtml(pl.label)} →</button>`
+                    )
+                    .join("")}
+                </div>`
+              : ""
+          }
         </article>
       `
       )
@@ -536,6 +588,10 @@
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
       if (scrollProgressEl) scrollProgressEl.style.width = `${pct}%`;
+      if (backToTopBtn) {
+        if (scrollTop > 520) backToTopBtn.removeAttribute("hidden");
+        else backToTopBtn.setAttribute("hidden", "");
+      }
 
       let currentId = "";
       for (const sec of sections) {
@@ -588,6 +644,36 @@
       activeLensId = btn.getAttribute("data-lens-id");
       renderAbout();
     });
+
+    bentoGridEl.addEventListener("click", (e) => {
+      const card = e.target.closest("[data-scroll-target]");
+      if (card) jumpToElement(card.getAttribute("data-scroll-target"));
+    });
+
+    lensPanelEl.addEventListener("click", (e) => {
+      const chip = e.target.closest("[data-link-type]");
+      if (!chip) return;
+      const type = chip.getAttribute("data-link-type");
+      const target = chip.getAttribute("data-link-target");
+      if (type === "modal") openProjectModal(target);
+      else if (type === "scroll") jumpToElement(target);
+    });
+
+    experienceListEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-open-modal]");
+      if (btn) openProjectModal(btn.getAttribute("data-open-modal"));
+    });
+
+    educationListEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-open-modal]");
+      if (btn) openProjectModal(btn.getAttribute("data-open-modal"));
+    });
+
+    if (backToTopBtn) {
+      backToTopBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
 
     filterButtons.forEach((btn) => {
       btn.addEventListener("click", () => {

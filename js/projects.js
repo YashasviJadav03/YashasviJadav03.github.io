@@ -24,21 +24,35 @@ const PROFILE = {
         label: "Systems & Backend",
         summary:
           "I design fast, predictable backends—from Redis Sorted Set ranking engines sustaining >430 req/s to a batched Rust SQL engine cutting 100K-row query latency by 2.33×.",
-        proof: "LiveBoard · QuillDB · Beauty Salon DBMS · Fault Simulation DSE"
+        links: [
+          { label: "LiveBoard", type: "modal", target: "liveboard" },
+          { label: "QuillDB", type: "modal", target: "quilldb" },
+          { label: "Beauty Salon DBMS", type: "modal", target: "beauty-salon-dbms" },
+          { label: "Fault Simulation DSE", type: "modal", target: "dse-fault-sim" }
+        ]
       },
       {
         id: "aiml",
         label: "Applied AI & Data",
         summary:
           "I build ML systems that business teams can actually trust and act on—combining leakage-free validation, SHAP explainability, cost-sensitive thresholds, and LangGraph RAG.",
-        proof: "CandidRoot ML Intern · DeskMate · Trust Scoring · Churn Prediction"
+        links: [
+          { label: "CandidRoot ML Intern", type: "scroll", target: "exp-candidroot" },
+          { label: "DeskMate", type: "modal", target: "deskmate" },
+          { label: "Trust Scoring", type: "modal", target: "trust-scoring" },
+          { label: "Churn Prediction", type: "modal", target: "churn-prediction" }
+        ]
       },
       {
         id: "ownership",
         label: "Design & Ownership",
         summary:
           "Whether coordinating I-Fest outreach or shipping full-stack apps with React and FastAPI, I care about clarity, documentation, and end-to-end execution.",
-        proof: "NextChapter · IEEE-IAS Design Lead · Business Club · I-Fest PR"
+        links: [
+          { label: "NextChapter", type: "modal", target: "nextchapter" },
+          { label: "IEEE-IAS Design Lead", type: "scroll", target: "lead-ieee" },
+          { label: "Business Club", type: "scroll", target: "lead-biz" }
+        ]
       }
     ]
   },
@@ -46,30 +60,37 @@ const PROFILE = {
     {
       label: "Experience",
       value: "ML Intern",
-      meta: "CandidRoot Solutions · May–Jul 2026"
+      meta: "CandidRoot Solutions · May–Jul 2026",
+      scrollTo: "exp-candidroot"
     },
     {
       label: "LeetCode",
       value: "1872 Knight",
-      meta: "Top 5.52% Globally · 900+ Solved"
+      meta: "Top 5.52% Globally · 900+ Solved",
+      scrollTo: "ach-leetcode"
     },
     {
       label: "Academics",
       value: "8.15 CPI",
-      meta: "B.Tech ICT · DA-IICT (2023–Present)"
+      meta: "B.Tech ICT · DA-IICT (2023–Present)",
+      scrollTo: "edu-daiict"
     },
     {
       label: "Codeforces",
       value: "1415 Specialist",
-      meta: "Competitive Programming"
+      meta: "Competitive Programming",
+      scrollTo: "ach-codeforces"
     }
   ],
   experience: [
     {
+      id: "exp-candidroot",
       role: "Machine Learning Intern",
       company: "CandidRoot Solutions Pvt. Ltd.",
       location: "Ahmedabad, Gujarat",
       period: "May 2026 – July 2026",
+      relatedProjectId: "churn-prediction",
+      relatedProjectLabel: "Customer Churn Prediction",
       highlights: [
         {
           label: "End-to-End Churn Pipeline",
@@ -84,6 +105,7 @@ const PROFILE = {
   ],
   leadership: [
     {
+      id: "lead-ieee",
       role: "Execomm Member",
       org: "IEEE-IAS Student Branch",
       period: "Feb. 2024 – Dec. 2025",
@@ -91,6 +113,7 @@ const PROFILE = {
         "Led graphic design and visual branding across branch initiatives, coordinated events with cross-functional teams, and served as Core Member, Public Relations for I-Fest — Gujarat's largest technical fest."
     },
     {
+      id: "lead-biz",
       role: "Core Member",
       org: "Business Club",
       period: "Mar. 2025 – Jan. 2026",
@@ -100,16 +123,19 @@ const PROFILE = {
   ],
   achievements: [
     {
+      id: "ach-leetcode",
       badge: "Top 5.52% Globally",
       title: "LeetCode Knight (1872)",
       text: "Max contest rating of `1872` on LeetCode, ranking in the top `5.52%` globally across rated contests."
     },
     {
+      id: "ach-codeforces",
       badge: "900+ Problems Solved",
       title: "Codeforces Specialist (1415)",
       text: "Max rating of `1415` on Codeforces, with `900+` algorithmic problems solved across LeetCode, Codeforces, and GeeksforGeeks."
     },
     {
+      id: "ach-dlai",
       badge: "100% Score",
       title: "DeepLearning.AI — Andrew Ng",
       text: "Completed both Supervised Machine Learning and Advanced Learning Algorithms with a `100%` score."
@@ -117,15 +143,23 @@ const PROFILE = {
   ],
   education: [
     {
+      id: "edu-daiict",
       school: "Dhirubhai Ambani University (DA-IICT)",
       degree: "B.Tech, Information & Communication Technology",
       location: "Gandhinagar, Gujarat",
       period: "2023 – Present (Final Year)",
       score: "CPI: 8.15",
       notes:
-        "Relevant Coursework: Data Structures & Algorithms, Operating Systems, Computer Networks, Cloud Computing, Machine Learning, Exploratory Data Analysis, DBMS, Distributed Systems, System Design, Probability & Statistics."
+        "Relevant Coursework: Data Structures & Algorithms, Operating Systems, Computer Networks, Cloud Computing, Machine Learning, Exploratory Data Analysis, DBMS, Distributed Systems, System Design, Probability & Statistics.",
+      projectLinks: [
+        { label: "QuillDB (DBMS)", id: "quilldb" },
+        { label: "Beauty Salon DBMS", id: "beauty-salon-dbms" },
+        { label: "LDPC 5G NR (Comm. Systems)", id: "ldpc-5g-nr" },
+        { label: "Trust Scoring (ML)", id: "trust-scoring" }
+      ]
     },
     {
+      id: "edu-12th",
       school: "Navkar Public School (GSEB)",
       degree: "Higher Secondary (Class 12th)",
       location: "Ahmedabad, Gujarat",
@@ -134,6 +168,7 @@ const PROFILE = {
       notes: ""
     },
     {
+      id: "edu-10th",
       school: "Army Public School (CBSE)",
       degree: "Secondary (Class 10th)",
       location: "Dhrangadhra, Gujarat",
@@ -527,7 +562,7 @@ const PROJECTS = [
     category: "aiml",
     categoryLabel: "AI / ML & Data",
     year: "2026",
-    metric: "Test AUC: 0.844–0.845 · SMOTE Recall: 78.1% · $25.8K ROI",
+    metric: "Test AUC: 0.844 · SMOTE Recall: 78.1% · $25.8K ROI",
     kpis: [
       { value: "0.844", label: "Test AUC (5-Fold CV)" },
       { value: "78.1%", label: "Recall w/ SMOTE" },
@@ -541,7 +576,7 @@ const PROJECTS = [
     architecture: [
       {
         label: "Model Benchmarking",
-        text: "Compared Logistic Regression, Random Forest, and tuned XGBoost with `5-fold` stratified CV and `GridSearchCV` across `7,043` accounts (`0.844–0.845` test AUC, `0.808` accuracy)."
+        text: "Compared Logistic Regression, Random Forest, and tuned XGBoost with `5-fold` stratified CV and `GridSearchCV` across `7,043` accounts (`0.844` test AUC, `0.808` accuracy)."
       },
       {
         label: "Imbalance & Explainability",
