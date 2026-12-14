@@ -25,6 +25,7 @@ const PROFILE = {
         summary:
           "I design fast, predictable backends—from Redis Sorted Set ranking engines sustaining >430 req/s to a batched Rust SQL engine cutting 100K-row query latency by 2.33×.",
         links: [
+          { label: "OpsPulse", type: "modal", target: "opspulse" },
           { label: "LiveBoard", type: "modal", target: "liveboard" },
           { label: "QuillDB", type: "modal", target: "quilldb" },
           { label: "Beauty Salon DBMS", type: "modal", target: "beauty-salon-dbms" },
@@ -180,7 +181,61 @@ const PROFILE = {
 };
 
 const PROJECTS = [
-  // ---- SDE & SYSTEMS (6) ----
+  // ---- SDE & SYSTEMS (7) ----
+  {
+    id: "opspulse",
+    title: "OpsPulse",
+    subtitle: "Multi-Tenant Uptime Monitoring & AI On-Call SaaS",
+    category: "sde",
+    categoryLabel: "SDE & Systems",
+    year: "2026",
+    metric: "Java 21 Virtual Threads · Spring Boot 3.3 · pgvector RAG",
+    kpis: [
+      { value: "Java 21", label: "Virtual Threads (Loom)" },
+      { value: "4 Services", label: "Gateway, Core, Checker, AI" },
+      { value: "RabbitMQ", label: "Topic Exchange + DLQ" },
+      { value: "pgvector", label: "Tenant-Isolated RAG" }
+    ],
+    summary:
+      "Cloud-native microservices platform in Java 21 and Spring Boot 3 delivering strict tenant isolation, concurrent HTTP health probing, RabbitMQ event pipelines, and tenant-grounded RAG runbook suggestions.",
+    problem:
+      "Multi-tenant incident platforms risk cross-tenant telemetry leakage and leave on-call engineers searching fragmented runbooks manually during outages.",
+    architecture: [
+      {
+        label: "API Gateway & Security",
+        text: "Spring Cloud Gateway (`:8080`) handles `JJWT` HMAC-SHA256 validation, token-bucket rate limiting, and `X-Tenant-Id` / `X-User-Role` header injection."
+      },
+      {
+        label: "Multi-Tenancy & Persistence",
+        text: "Core service (`:8081`) enforces shared-schema tenant isolation using Hibernate 6 `@TenantId`, `CurrentTenantIdentifierResolver`, PostgreSQL 16, and Flyway migrations."
+      },
+      {
+        label: "Concurrent Probing",
+        text: "Checker service (`:8082`) executes concurrent HTTP probes with Java 21 Virtual Threads (`Project Loom`), `HttpClient`, and `Semaphore` concurrency control."
+      },
+      {
+        label: "Event-Driven Alerting",
+        text: "RabbitMQ 3.13 (`opspulse.events` topic exchange + `opspulse.events.dlq` Dead Letter Queue) decouples check results from Strategy-pattern webhook/email alerts."
+      },
+      {
+        label: "Tenant-Grounded RAG & Observability",
+        text: "AI service (`:8083`) chunks Markdown runbooks (`~500` chars, `50` overlap) into `pgvector` for cosine search; instrumented with Actuator, Prometheus metrics, and MDC logging."
+      }
+    ],
+    stack: [
+      "Java 21",
+      "Spring Boot 3.3",
+      "Spring Cloud Gateway",
+      "PostgreSQL 16 + pgvector",
+      "RabbitMQ 3.13",
+      "Hibernate 6",
+      "JUnit 5 & Mockito",
+      "GitHub Actions"
+    ],
+    githubUrl: "https://github.com/YashasviJadav03/OpsPulse",
+    liveUrl: null,
+    docsUrl: null
+  },
   {
     id: "liveboard",
     title: "LiveBoard",
