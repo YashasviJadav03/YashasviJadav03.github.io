@@ -39,6 +39,8 @@ const PROFILE = {
         links: [
           { label: "CandidRoot ML Intern", type: "scroll", target: "exp-candidroot" },
           { label: "DeskMate", type: "modal", target: "deskmate" },
+          { label: "Hinglish Classifier", type: "modal", target: "hinglish-intent" },
+          { label: "GitHub Issue Triage", type: "modal", target: "github-issue-triage" },
           { label: "Trust Scoring", type: "modal", target: "trust-scoring" },
           { label: "Churn Prediction", type: "modal", target: "churn-prediction" }
         ]
@@ -425,7 +427,105 @@ const PROJECTS = [
     docsUrl: null
   },
 
-  // ---- AI / ML & DATA (3) ----
+  // ---- AI / ML & DATA (5) ----
+  {
+    id: "hinglish-intent",
+    title: "Hinglish Intent Classifier",
+    subtitle: "PEFT LoRA Transformer for Code-Mixed Voice-Agent NLU",
+    category: "aiml",
+    categoryLabel: "AI / ML & Data",
+    year: "2026",
+    metric: "Zero-Leakage Split · PEFT LoRA · OOD ASR Benchmark",
+    kpis: [
+      { value: "PEFT LoRA", label: "Fine-Tuned DistilBERT" },
+      { value: "4,704", label: "Augmented Train Samples" },
+      { value: "120 OOD", label: "Noisy ASR Benchmark" },
+      { value: "< 0.60", label: "Confidence Fallback Gate" }
+    ],
+    summary:
+      "Production NLP microservice classifying Romanized Hindi-English (Hinglish) voice transcripts with zero-leakage group splitting, noisy OOD benchmarking, and confidence fallback.",
+    problem:
+      "Monolingual NLU models fail on code-mixed Hinglish voice transcripts due to phonetic spelling variants, ASR noise, and pre-split augmentation leakage.",
+    architecture: [
+      {
+        label: "Zero-Leakage Group Split",
+        text: "Partitioned `840` base utterances by `base_id` (`70/15/15`) before isolated training augmentation (`4,704` train samples), keeping validation (`126`) and test (`126`) un-augmented."
+      },
+      {
+        label: "CI Quality Gates",
+        text: "Automated GitHub Actions checks assert `Train_base_id ∩ Test_base_id = ∅` and enforce realistic macro-F1 bounds (`0.75 ≤ F1 ≤ 0.99`)."
+      },
+      {
+        label: "Multi-Backbone Benchmark",
+        text: "Evaluated classical ML (`TF-IDF` + SVM/LR/NB) against `DistilBERT + PEFT LoRA` across clean In-Domain and `120` noisy Out-of-Distribution (`OOD`) ASR samples, plus Indic tokenizer fertility analysis (`MuRIL`, `Hing-BERT`)."
+      },
+      {
+        label: "Production Fallback API",
+        text: "Dockerized FastAPI microservice with Swagger `/docs`, Hugging Face Hub weights, and configurable confidence thresholding (`< 0.60`) to safely route ambiguous speech."
+      }
+    ],
+    stack: [
+      "Python 3.10+",
+      "PyTorch",
+      "DistilBERT",
+      "HuggingFace PEFT (LoRA)",
+      "FastAPI",
+      "Docker",
+      "GitHub Actions"
+    ],
+    githubUrl: "https://github.com/YashasviJadav03/Hinglish-Intent-Classifier",
+    liveUrl: "https://hinglish-intent-classifier.onrender.com/",
+    docsUrl: "https://hinglish-intent-classifier.onrender.com/docs"
+  },
+  {
+    id: "github-issue-triage",
+    title: "GitHub Issue Triage Classifier",
+    subtitle: "Multi-Label PEFT LoRA Issue & Priority Classifier",
+    category: "aiml",
+    categoryLabel: "AI / ML & Data",
+    year: "2026",
+    metric: "<2% Trainable Params (LoRA) · Per-Label Threshold Calibration",
+    kpis: [
+      { value: "< 2%", label: "Trainable LoRA Params" },
+      { value: "r=16, α=32", label: "Attention LoRA Rank" },
+      { value: "0.10–0.90", label: "Per-Label Threshold Grid" },
+      { value: "FastAPI", label: "Live Docker Service" }
+    ],
+    summary:
+      "End-to-end multi-label transformer system fine-tuning DistilBERT with PEFT LoRA and independent per-label threshold calibration to predict overlapping issue types and priority tiers.",
+    problem:
+      "Standard softmax multi-class models suppress co-occurring tags (e.g., `bug + critical + needs_more_info`) and starve rare critical labels under class imbalance.",
+    architecture: [
+      {
+        label: "Multi-Label Formulation",
+        text: "Uses `BCEWithLogitsLoss` and independent sigmoid posteriors `σ(z_k)` across all output heads so multiple issue types and priorities fire concurrently."
+      },
+      {
+        label: "Parameter-Efficient LoRA",
+        text: "Wraps `distilbert-base-uncased` attention projections (`q_lin`, `k_lin`, `v_lin`, `out_lin`) with LoRA matrices (`r=16`, `α=32`), training under `2%` of parameters."
+      },
+      {
+        label: "Per-Label Calibration",
+        text: "Replaces static `0.5` cutoffs by grid-searching validation thresholds (`0.10 ≤ t ≤ 0.90`, step `0.05`) per label to maximize F1 on rare tags like `critical` and `duplicate`."
+      },
+      {
+        label: "Containerized Inference",
+        text: "Served via Dockerized FastAPI with CI pipeline, live web UI, and interactive Swagger `/docs`."
+      }
+    ],
+    stack: [
+      "Python",
+      "PyTorch",
+      "DistilBERT",
+      "HuggingFace PEFT (LoRA)",
+      "FastAPI",
+      "Docker",
+      "GitHub Actions"
+    ],
+    githubUrl: "https://github.com/YashasviJadav03/GitHub-Issue-Triage-Classifier",
+    liveUrl: "https://github-issue-triage-api.onrender.com/",
+    docsUrl: "https://github-issue-triage-api.onrender.com/docs"
+  },
   {
     id: "deskmate",
     title: "DeskMate",
