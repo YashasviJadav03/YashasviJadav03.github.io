@@ -28,7 +28,6 @@ const PROFILE = {
           { label: "OpsPulse", type: "modal", target: "opspulse" },
           { label: "LiveBoard", type: "modal", target: "liveboard" },
           { label: "QuillDB", type: "modal", target: "quilldb" },
-          { label: "Beauty Salon DBMS", type: "modal", target: "beauty-salon-dbms" },
           { label: "Fault Simulation DSE", type: "modal", target: "dse-fault-sim" }
         ]
       },
@@ -153,9 +152,9 @@ const PROFILE = {
       notes:
         "Relevant Coursework: Data Structures & Algorithms, Operating Systems, Computer Networks, Cloud Computing, Machine Learning, Exploratory Data Analysis, DBMS, Distributed Systems, System Design, Probability & Statistics.",
       projectLinks: [
+        { label: "OpsPulse (System Design)", id: "opspulse" },
         { label: "QuillDB (DBMS)", id: "quilldb" },
-        { label: "Beauty Salon DBMS", id: "beauty-salon-dbms" },
-        { label: "LDPC 5G NR (Comm. Systems)", id: "ldpc-5g-nr" },
+        { label: "Fault Sim DSE (DSA)", id: "dse-fault-sim" },
         { label: "Trust Scoring (ML)", id: "trust-scoring" }
       ]
     },
@@ -385,47 +384,6 @@ const PROJECTS = [
     docsUrl: null
   },
   {
-    id: "beauty-salon-dbms",
-    title: "Beauty Salon DBMS",
-    subtitle: "Normalized Multi-Branch Relational Database & Web App",
-    category: "sde",
-    categoryLabel: "SDE & Systems",
-    year: "2025",
-    metric: "20+ BCNF-Normalized Tables · 26+ Analytical SQL Queries",
-    kpis: [
-      { value: "20+", label: "Normalized Tables" },
-      { value: "BCNF", label: "Normalization Level" },
-      { value: "26+", label: "Analytical SQL Queries" },
-      { value: "3 Portals", label: "Customer, Staff, Admin" }
-    ],
-    summary:
-      "Multi-branch salon management platform built from ER modeling and BCNF normalization proofs through PostgreSQL/SQLite schema design and a full-stack React + Express app.",
-    problem:
-      "Multi-branch service businesses struggle with appointment conflicts, fragmented inventory/billing, and inconsistent staff hierarchy tracking without strict relational design.",
-    architecture: [
-      {
-        label: "ER & Relational Design",
-        text: "Modeled core entities (`Customer`, `Staff`, `Service`, `Product`, `Branch`, `Supplier`) with M:N relations (`Books_Appointment`, `Purchase`, `Provides`) and supervisory hierarchy (`Supervisor_ID`)."
-      },
-      {
-        label: "BCNF & Integrity",
-        text: "Normalized `20+` tables through `1NF → 2NF → 3NF → BCNF` with composite keys, cascading `ON DELETE` / `ON UPDATE` foreign keys, and `CHECK` constraints."
-      },
-      {
-        label: "SQL Analytics Engine",
-        text: "Authored `26+` managerial SQL queries covering branch revenue, top-rated staff, low-stock alerts, loyalty tracking, and seasonal demand."
-      },
-      {
-        label: "Full-Stack Portals",
-        text: "React + Vite frontend backed by Node.js, Express, `JWT`, and `BCrypt` delivers Customer, Staff, and Admin dashboards plus a live SQL query sandbox."
-      }
-    ],
-    stack: ["React", "Vite", "Node.js", "Express.js", "PostgreSQL / SQLite", "JWT", "BCrypt", "BCNF"],
-    githubUrl: "https://github.com/YashasviJadav03/Beauty-Salon-DataBase-Management-System",
-    liveUrl: "https://beauty-salon-database-management-system-1.onrender.com",
-    docsUrl: null
-  },
-  {
     id: "dse-fault-sim",
     title: "Fault Simulation DSE",
     subtitle: "C++17 Digital VLSI Fault Simulation & Compaction Engine",
@@ -463,47 +421,6 @@ const PROJECTS = [
     ],
     stack: ["C++17 (-O3)", "GNU Make", "Verilog Parser", "Kahn's Algorithm", "Bitwise Parallelism", "VLSI CAD"],
     githubUrl: "https://github.com/YashasviJadav03/DSE-of-Fault-Simulation-Algorithms",
-    liveUrl: null,
-    docsUrl: null
-  },
-  {
-    id: "ldpc-5g-nr",
-    title: "LDPC Decoding for 5G NR",
-    subtitle: "Hard & Soft Decision Channel Decoding in MATLAB",
-    category: "sde",
-    categoryLabel: "SDE & Systems",
-    year: "2025",
-    metric: "2–3 dB Soft-Decision Gain · 10,000 Monte Carlo Trials",
-    kpis: [
-      { value: "2–3 dB", label: "Soft vs Hard SNR Gain" },
-      { value: "10,000", label: "Monte Carlo Trials" },
-      { value: "~20 Iters", label: "Typical Convergence" },
-      { value: "BG1 & BG2", label: "5G NR Base Graphs" }
-    ],
-    summary:
-      "MATLAB implementation and validation of 5G New Radio LDPC codes (BG1 & BG2) comparing Bit-Flipping hard-decision and scaled Min-Sum soft-decision decoders.",
-    problem:
-      "High-throughput 5G wireless channels require near-Shannon-limit error correction while keeping iterative message-passing decoding practical.",
-    architecture: [
-      {
-        label: "Channel Pipeline",
-        text: "Built 5G NR LDPC encoder (`BG1: NR_1_5_352`, `BG2: NR_2_6_52`), `BPSK` modulator (`±1`), and `AWGN` noise channel simulator."
-      },
-      {
-        label: "Hard Decision Decoder",
-        text: "Iterative Tanner-graph Bit-Flipping decoder supporting code rates `1/4`, `1/3`, `1/2`, and `3/5`."
-      },
-      {
-        label: "Soft Decision Decoder",
-        text: "Memory-optimized Min-Sum message-passing decoder using Log-Likelihood Ratios (`LLR`) with scaling factor `0.8`, yielding `2–3 dB` SNR gain over hard decision."
-      },
-      {
-        label: "Theoretical Validation",
-        text: "Evaluated `BER`, `FER`, and decoding success (`Pc`) over `N = 10,000` Monte Carlo trials against the Shannon Limit and Normal Approximation."
-      }
-    ],
-    stack: ["MATLAB", "5G NR LDPC", "AWGN / BPSK", "Min-Sum / LLR", "Monte Carlo Simulation"],
-    githubUrl: "https://github.com/YashasviJadav03/LDPC-Decoding-for-5G-NR",
     liveUrl: null,
     docsUrl: null
   },
