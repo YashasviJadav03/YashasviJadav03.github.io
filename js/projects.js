@@ -25,6 +25,7 @@ const PROFILE = {
         summary:
           "I design fast, predictable backends—from Redis Sorted Set ranking engines sustaining >430 req/s to a batched Rust SQL engine cutting 100K-row query latency by 2.33×.",
         links: [
+          { label: "Chronos", type: "modal", target: "chronos" },
           { label: "OpsPulse", type: "modal", target: "opspulse" },
           { label: "LiveBoard", type: "modal", target: "liveboard" },
           { label: "QuillDB", type: "modal", target: "quilldb" },
@@ -38,6 +39,7 @@ const PROFILE = {
           "I build ML systems that business teams can actually trust and act on—combining leakage-free validation, SHAP explainability, cost-sensitive thresholds, and LangGraph RAG.",
         links: [
           { label: "CandidRoot ML Intern", type: "scroll", target: "exp-candidroot" },
+          { label: "AegisAI", type: "modal", target: "aegisai" },
           { label: "DeskMate", type: "modal", target: "deskmate" },
           { label: "Hinglish Classifier", type: "modal", target: "hinglish-intent" },
           { label: "GitHub Issue Triage", type: "modal", target: "github-issue-triage" },
@@ -182,7 +184,58 @@ const PROFILE = {
 };
 
 const PROJECTS = [
-  // ---- SDE & SYSTEMS (7) ----
+  // ---- SDE & SYSTEMS (6) ----
+  {
+    id: "chronos",
+    title: "Chronos",
+    subtitle: "Distributed Durable Execution & Saga Workflow Engine",
+    category: "sde",
+    categoryLabel: "SDE & Systems",
+    year: "2026",
+    metric: "Fenced Leases · SKIP LOCKED · Reverse-Topological Sagas",
+    kpis: [
+      { value: "Java 21", label: "Spring Boot 3.4 + gRPC" },
+      { value: "ACID + Outbox", label: "PostgreSQL 16 Authority" },
+      { value: "Fenced", label: "Monotonic Lease Tokens" },
+      { value: "Saga", label: "Reverse-Topological Undo" }
+    ],
+    summary:
+      "Durable DAG workflow engine backed by PostgreSQL 16 as the sole authoritative store, featuring SKIP LOCKED scheduling, monotonic fencing tokens, Kafka outbox relay, and live SSE DAG inspection.",
+    problem:
+      "Distributed workflows suffer duplicate side effects after worker crashes, split-brain state across queues, and broken compensation when multi-step runs fail midway.",
+    architecture: [
+      {
+        label: "Single Authoritative Store",
+        text: "PostgreSQL 16 owns `workflow_definition`, `workflow_run`, `step_run`, `task_attempt`, `workflow_event`, and `outbox` in ACID transactions via Spring JDBC and Flyway (`V1–V5`)."
+      },
+      {
+        label: "Fenced Worker Leases",
+        text: "Schedules ready tasks via `FOR UPDATE SKIP LOCKED` with monotonic `fencing_token` increments; stale heartbeats/completions are rejected with `409 Conflict` (REST) or `FAILED_PRECONDITION` (gRPC)."
+      },
+      {
+        label: "Idempotent Sagas & Outbox",
+        text: "Enforces deterministic effect keys (`run_id:node_id:forward` / `compensate`), reconciles in-flight `LEASED` steps, and compensates failures in reverse topological order (`O(V+E)` Kahn's DAG)."
+      },
+      {
+        label: "gRPC SDK & Visual Inspector",
+        text: "Includes a Java `HttpClient` + Protobuf/gRPC worker SDK, Kafka outbox relay, Redis token-bucket rate limiter, Chaos Lab, and React 19 UI (`@xyflow/react`, Monaco Editor, SSE `/stream`)."
+      }
+    ],
+    stack: [
+      "Java 21",
+      "Spring Boot 3.4",
+      "PostgreSQL 16",
+      "gRPC & Protobuf",
+      "Kafka",
+      "Redis",
+      "SSE",
+      "React 19",
+      "@xyflow/react"
+    ],
+    githubUrl: "https://github.com/YashasviJadav03/Chronos",
+    liveUrl: "https://chronofrontend.vercel.app",
+    docsUrl: "https://chronos-api-o9z5.onrender.com/actuator/health"
+  },
   {
     id: "opspulse",
     title: "OpsPulse",
@@ -427,7 +480,58 @@ const PROJECTS = [
     docsUrl: null
   },
 
-  // ---- AI / ML & DATA (5) ----
+  // ---- AI / ML & DATA (6) ----
+  {
+    id: "aegisai",
+    title: "AegisAI",
+    subtitle: "Adaptive LLM Training, Learned Routing & Inference Platform",
+    category: "aiml",
+    categoryLabel: "AI / ML & Data",
+    year: "2026",
+    metric: "100% Schema Validity · 0.6311 EM (+3.15×) · 1.525 ms p95",
+    kpis: [
+      { value: "100%", label: "Schema Validity" },
+      { value: "0.6311 EM", label: "Learned Router (vs 0.20)" },
+      { value: "1.525 ms", label: "p95 Inference Latency" },
+      { value: "1,920", label: "Seeded Invoice Records" }
+    ],
+    summary:
+      "End-to-end LLM fine-tuning, learned model routing, and inference benchmarking platform for structured business invoice extraction with forgetting audits and cost-latency Pareto evaluation.",
+    problem:
+      "Routing every extraction request to a large teacher LLM is cost-prohibitive, while small base models drop accuracy on complex edge-case invoices.",
+    architecture: [
+      {
+        label: "Group-Aware Dataset",
+        text: "Generates `1,920` seeded invoice records (`1,800` synthetic + `120` challenge) with group-aware `train/val/test` splits (`make data`) to prevent leakage."
+      },
+      {
+        label: "QLoRA & Promotion Gate",
+        text: "Runs teacher audit on `train` split only, QLoRA SFT fine-tuning, catastrophic forgetting audits, and automated registry promotion gates (`make eval`)."
+      },
+      {
+        label: "Calibrated Learned Router",
+        text: "Trains heuristic, logistic, and `XGBoost` routers (`train_router.py`); on `225` frozen test records, `learned_router` reaches `0.6311` Record EM (`1.0000` schema validity) at `$0.000006` mean cost."
+      },
+      {
+        label: "Concurrency & Pareto Reports",
+        text: "Benchmarks inference concurrency (`1, 4, 8, 16`), exports JSON/CSV/Markdown reports and `final_pareto.svg`, and ships with a React UI, Docker Compose, `pytest`, and `ruff`."
+      }
+    ],
+    stack: [
+      "Python",
+      "PyTorch",
+      "QLoRA",
+      "XGBoost",
+      "vLLM",
+      "FastAPI",
+      "React",
+      "Docker Compose",
+      "Ruff & Pytest"
+    ],
+    githubUrl: "https://github.com/YashasviJadav03/AegisAI",
+    liveUrl: "https://aegis-ai-nine-mu.vercel.app",
+    docsUrl: null
+  },
   {
     id: "hinglish-intent",
     title: "Hinglish Intent Classifier",
@@ -693,10 +797,13 @@ const SKILLS = [
       "Node.js & Express",
       "Flask",
       "REST APIs",
+      "gRPC & Protobuf",
+      "SSE (Streaming)",
       "Pydantic v2",
       "WebSockets",
       "Socket.io",
       "Redis Pub/Sub",
+      "Kafka",
       "RabbitMQ",
       "Rate Limiting",
       "Async & Multithreading",
@@ -709,7 +816,8 @@ const SKILLS = [
     items: [
       "PyTorch",
       "Hugging Face Transformers",
-      "PEFT (LoRA) Fine-Tuning",
+      "PEFT (LoRA / QLoRA)",
+      "vLLM",
       "DistilBERT",
       "LangGraph (Multi-Agent)",
       "RAG & Tool Calling",
@@ -735,6 +843,7 @@ const SKILLS = [
       "Framer Motion",
       "React Router",
       "Recharts & Chart.js",
+      "@xyflow/react & Monaco Editor",
       "PDF.js",
       "Streamlit",
       "HTML5 / CSS3",
@@ -763,7 +872,8 @@ const SKILLS = [
   {
     group: "Testing, Tools & Core CS",
     items: [
-      "Pytest & Flake8",
+      "Pytest, Ruff & Flake8",
+      "Testcontainers",
       "Criterion (Rust)",
       "JUnit 5 & Mockito",
       "Git, GitHub & GNU Make",
