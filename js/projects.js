@@ -25,9 +25,11 @@ const PROFILE = {
         summary:
           "I design fast, predictable backends—from Redis Sorted Set ranking engines sustaining >430 req/s to a batched Rust SQL engine cutting 100K-row query latency by 2.33×.",
         links: [
+          { label: "Tomato Live", type: "modal", target: "tomato-live" },
           { label: "Chronos", type: "modal", target: "chronos" },
-          { label: "OpsPulse", type: "modal", target: "opspulse" },
+          { label: "WinterBridge", type: "modal", target: "winterbridge" },
           { label: "LiveBoard", type: "modal", target: "liveboard" },
+          { label: "OpsPulse", type: "modal", target: "opspulse" },
           { label: "QuillDB", type: "modal", target: "quilldb" },
           { label: "Fault Simulation DSE", type: "modal", target: "dse-fault-sim" }
         ]
@@ -40,9 +42,9 @@ const PROFILE = {
         links: [
           { label: "CandidRoot ML Intern", type: "scroll", target: "exp-candidroot" },
           { label: "AegisAI", type: "modal", target: "aegisai" },
+          { label: "TokenLens", type: "modal", target: "tokenlens" },
           { label: "DeskMate", type: "modal", target: "deskmate" },
           { label: "Hinglish Classifier", type: "modal", target: "hinglish-intent" },
-          { label: "GitHub Issue Triage", type: "modal", target: "github-issue-triage" },
           { label: "Trust Scoring", type: "modal", target: "trust-scoring" },
           { label: "Churn Prediction", type: "modal", target: "churn-prediction" }
         ]
@@ -184,7 +186,106 @@ const PROFILE = {
 };
 
 const PROJECTS = [
-  // ---- SDE & SYSTEMS (6) ----
+  // ---- SDE & SYSTEMS (7) ----
+  {
+    id: "tomato-live",
+    title: "Tomato Live",
+    subtitle: "Geospatial Food Delivery Dispatch & Live Tracking Backend",
+    category: "sde",
+    categoryLabel: "SDE & Systems",
+    year: "2026",
+    metric: "19.78 GPS/s · 300 Orders / 120s · 0 5xx on AWS Lightsail",
+    kpis: [
+      { value: "19.78/s", label: "GPS Updates Accepted" },
+      { value: "4.86 s", label: "READY → Offer p99" },
+      { value: "5.65 s", label: "READY → Assign p99" },
+      { value: "0 / 0 / 0", label: "5xx / 429 / Violations" }
+    ],
+    summary:
+      "Production-deployed dispatch and live rider-tracking backend using PostgreSQL 16 + PostGIS, SKIP LOCKED fenced leases, Redis pub/sub wakeups, and authenticated SSE replay.",
+    problem:
+      "Real-time delivery dispatch must prevent double-assigning riders under concurrent offers, handle bursty GPS telemetry, and recover missed tracking events on client reconnect.",
+    architecture: [
+      {
+        label: "Transactional Outbox & Leases",
+        text: "READY state, order history, tracking events, and queue rows commit in one ACID transaction; workers claim jobs via `SKIP LOCKED` and fenced leases while partial unique indexes enforce one active assignment per order."
+      },
+      {
+        label: "Geospatial & Real-Time Stack",
+        text: "Built with Python 3.12, `FastAPI`, async `SQLAlchemy 2`, `asyncpg`, `Alembic`, `PostgreSQL 16 + PostGIS`, `GeoAlchemy2`, and `Redis` behind `Caddy` HTTPS."
+      },
+      {
+        label: "SSE Replay & Frontend",
+        text: "Authenticated Server-Sent Events (`SSE`) replay missed tracking events or rebuild state snapshots into a `React + TypeScript + TanStack Query + MapLibre GL JS` UI."
+      },
+      {
+        label: "AWS Host Benchmark",
+        text: "Evaluator run on AWS Lightsail (`100` riders, `300` orders in `120s`) completed `246` deliveries during arrival + `54` in drain at `19.78 GPS/s` with `0` HTTP 5xx, `0` unexpected 429s, and `0` violations."
+      }
+    ],
+    stack: [
+      "Python 3.12",
+      "FastAPI",
+      "PostgreSQL 16 + PostGIS",
+      "Redis",
+      "SQLAlchemy 2 (async)",
+      "React + TypeScript",
+      "MapLibre GL JS",
+      "Caddy / AWS Lightsail"
+    ],
+    githubUrl: "https://github.com/YashasviJadav03/tomato-live",
+    liveUrl: "https://tomato-live-prod.duckdns.org/",
+    docsUrl: "https://tomato-live-prod.duckdns.org/docs"
+  },
+  {
+    id: "winterbridge",
+    title: "WinterBridge",
+    subtitle: "Event-Driven Serverless Relief Dispatch on AWS",
+    category: "sde",
+    categoryLabel: "SDE & Systems",
+    year: "2026",
+    metric: "DynamoDB TransactWrite · 20-Way Race Verified · 0 5xx",
+    kpis: [
+      { value: "AWS SAM", label: "Lambda + DynamoDB" },
+      { value: "331.27 ms", label: "20-Way Race p95" },
+      { value: "0", label: "Conservation Failures" },
+      { value: "33 Tests", label: "Backend + Frontend" }
+    ],
+    summary:
+      "Serverless relief-drive coordination platform on AWS Lambda and DynamoDB using atomic TransactWriteItems, DynamoDB Streams replanning, Cognito RBAC, and SQS dead-letter queues.",
+    problem:
+      "Multi-centre supply dispatch risks double-allocating scarce inventory under concurrent volunteer claims and breaking conservation invariants when shelter demand shifts mid-route.",
+    architecture: [
+      {
+        label: "Atomic DynamoDB Claims",
+        text: "Single `TransactWriteItems` claims with persistent `IDEMP#` keys, `CancellationReasons` classification, and bounded jittered retries guarantee no item is promised twice."
+      },
+      {
+        label: "Event-Driven Replanning",
+        text: "Filtered DynamoDB Streams (`INSERT` on `EVENT#`) trigger a Python 3.13 Planner Lambda for idempotent `PLAN#CURRENT` rebuilds with partial-batch failure reporting to `SQS DLQ`."
+      },
+      {
+        label: "Serverless AWS & Security",
+        text: "Deployed via `AWS SAM` (`ap-southeast-2`) with `Amazon Cognito` RBAC (`coordinator`, `volunteer`, `viewer`), `API Gateway` JWT authorizer, `CloudWatch` alarms, and `AWS Amplify` React SPA."
+      },
+      {
+        label: "Verified Invariants",
+        text: "Passes `31` backend + `2` frontend tests, live `20-way` race (`331.27 ms` p95), and `soak.py` (`0` 5xx, `conservationChecksFailed: 0`)."
+      }
+    ],
+    stack: [
+      "AWS Lambda (Python 3.13)",
+      "DynamoDB + Streams",
+      "API Gateway",
+      "Amazon Cognito",
+      "AWS SQS & CloudWatch",
+      "AWS SAM",
+      "React + Leaflet"
+    ],
+    githubUrl: "https://github.com/YashasviJadav03/WinterBridge",
+    liveUrl: "https://winterbridge.amplify.app/",
+    docsUrl: null
+  },
   {
     id: "chronos",
     title: "Chronos",
@@ -480,7 +581,7 @@ const PROJECTS = [
     docsUrl: null
   },
 
-  // ---- AI / ML & DATA (6) ----
+  // ---- AI / ML & DATA (7) ----
   {
     id: "aegisai",
     title: "AegisAI",
@@ -530,6 +631,56 @@ const PROJECTS = [
     ],
     githubUrl: "https://github.com/YashasviJadav03/AegisAI",
     liveUrl: "https://aegis-ai-nine-mu.vercel.app",
+    docsUrl: null
+  },
+  {
+    id: "tokenlens",
+    title: "TokenLens",
+    subtitle: "LLM Cost Audit & Deterministic Optimization Platform",
+    category: "aiml",
+    categoryLabel: "AI / ML & Data",
+    year: "2026",
+    metric: "22 Models · 6 Providers · Micro-Dollar Engine · 52 Tests",
+    kpis: [
+      { value: "22 Models", label: "6 Verified Providers" },
+      { value: "10⁻⁶ USD", label: "Integer Micro-Dollar Math" },
+      { value: "$5/day", label: "Atomic Redis Lua Guard" },
+      { value: "52 Tests", label: "Vitest + fast-check" }
+    ],
+    summary:
+      "Full-stack LLM cost audit and optimization app calculating deterministic model downgrade, routing, prompt caching, and batch savings across 22 models with plain-English AI intake.",
+    problem:
+      "AI teams overpay on frontier LLMs because floating-point token estimators drift, AI parsers hallucinate pricing math, and public LLM endpoints risk runaway key spend.",
+    architecture: [
+      {
+        label: "Zero-Hallucination Engine",
+        text: "Separates `Gemini` plain-English intake (`Zod` schema extraction) from `src/features/optimizer/`, which has zero UI/DB/network imports and computes integer micro-dollars (`1 USD = 1,000,000`)."
+      },
+      {
+        label: "Fail-Closed Budget Guard",
+        text: "Upstash Redis executes an atomic Lua sliding-window rate limit and `$5/day` UTC budget cap, falling back cleanly to manual mode if exhausted."
+      },
+      {
+        label: "Persistence & Lead Flow",
+        text: "Server-only `Supabase` Postgres client stores shareable `/report/[id]` audits (`PublicReportDto` separated from `leads`) with `Resend` email delivery."
+      },
+      {
+        label: "Rigorous Verification",
+        text: "Verified with ESLint, strict TypeScript (`typecheck`), `52` Vitest unit/integration and `fast-check` property tests, plus `Playwright` E2E journeys."
+      }
+    ],
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "Zod",
+      "Upstash Redis (Lua)",
+      "Supabase",
+      "Gemini API",
+      "Vitest & fast-check",
+      "Playwright"
+    ],
+    githubUrl: "https://github.com/YashasviJadav03/Credex_TokenLens",
+    liveUrl: "https://credex-token-lens.vercel.app/",
     docsUrl: null
   },
   {
@@ -838,12 +989,15 @@ const SKILLS = [
     group: "Frontend & Visual Design",
     items: [
       "React 18 / 19",
+      "Next.js",
       "Vite",
+      "TanStack Query",
       "Tailwind CSS",
       "Framer Motion",
       "React Router",
       "Recharts & Chart.js",
       "@xyflow/react & Monaco Editor",
+      "MapLibre GL JS & Leaflet",
       "PDF.js",
       "Streamlit",
       "HTML5 / CSS3",
@@ -853,32 +1007,36 @@ const SKILLS = [
   {
     group: "Databases, Cloud & DevOps",
     items: [
-      "PostgreSQL",
-      "Redis (Sorted Sets)",
+      "PostgreSQL & PostGIS",
+      "Redis (Sorted Sets, Upstash Lua)",
+      "DynamoDB (Streams & Transactions)",
       "MySQL & SQLite",
       "Supabase",
-      "Flyway",
+      "Flyway & Alembic",
       "Query Parsing & Optimization",
       "Docker & Compose",
       "Kubernetes",
-      "AWS (EC2, RDS)",
-      "Prometheus & Grafana",
+      "AWS (Lambda, API Gateway, Cognito, SQS, EC2, RDS, Lightsail, SAM)",
+      "Prometheus, Grafana & CloudWatch",
+      "Caddy",
       "Locust (Load Testing)",
       "GitHub Actions CI/CD",
-      "Vercel & Render",
+      "Vercel, Render & Amplify",
       "Linux"
     ]
   },
   {
     group: "Testing, Tools & Core CS",
     items: [
-      "Pytest, Ruff & Flake8",
+      "Pytest, Ruff, mypy & Flake8",
+      "Vitest, fast-check & Playwright",
       "Testcontainers",
       "Criterion (Rust)",
       "JUnit 5 & Mockito",
-      "Git, GitHub & GNU Make",
+      "uv, Git, GitHub & GNU Make",
+      "Zod, PyJWT & argon2-cffi",
       "Postman & Jupyter",
-      "BCrypt & DOMPurify",
+      "BCrypt, DOMPurify & Resend",
       "Razorpay",
       "Data Structures & Algorithms",
       "System Design",
